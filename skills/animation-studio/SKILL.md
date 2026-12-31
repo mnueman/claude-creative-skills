@@ -58,12 +58,12 @@ Use this for every promo, intro, reel or social piece, in any tool. It is the di
 1. **Beat grid.** Pick a tempo first (120 to 130 BPM for energy, 80 to 100 for calm) and count every start, cut and hit in beats, not seconds. At 128 BPM one beat is about 14 frames at 30 fps. A scene is 2 to 4 beats.
 2. **Handovers, not cuts.** The last thing in one scene is the first thing in the next. A dot grows until it is the background. The camera dives into one tile of a grid and that tile is the next hero. Squares close like a shutter. A solid bursts into points that spell the next line. Plan these before the scenes. Save hard cuts for one short montage.
 3. **Real motion blur.** Average several moments inside each frame with the shutter half open: 8 samples normally, 12 to 14 for fast zooms, 2 for slow heavy shaders. Missing blur is the loudest sign of a code-made video.
-4. **Pace changes.** Slow open, build, a run of 3 to 5 half-beat shots, a near-empty beat, the biggest hit, then hold the end card for at least 4 beats.
+4. **Pace changes.** Slow open, build, a run of 3 to 5 quick shots (half a beat for a picture or one word, a beat and a half for a line to read), a near-empty beat, the biggest hit, then hold the end card for at least 4 beats.
 5. **Never cut to an empty frame.** Start entrances a quarter beat early so something is already moving on the cut.
 6. **Scale.** The main word fills 75 to 90 percent of the width. Everything else is small. Middle sizes look like slides.
-7. **Light and surface.** Give each scene at least two of these: gradient ground, contact shadow, reflection, glow, grain, slight edge darkening.
+7. **Light and surface.** Give each scene at least two of these: gradient ground, contact shadow, reflection, glow, grain, slight edge darkening. For a brand, draw the real logo from its own SVG paths, and correct rendered 3D frames back to the exact brand colors, because metal and glow shift them.
 8. **One motif** opens the piece, connects scenes and closes it.
-9. **Small labels must be true.** "70,000 points" only if there are 70,000 points. No made-up timecodes, coordinates or version numbers. At least 24 px at 1080 high.
+9. **Small labels must be true.** "70,000 points" only if there are 70,000 points. No made-up timecodes, coordinates or version numbers. At least 24 px at 1080 high, or about 50 px if people need to read them.
 10. **Flashing.** No more than 3 full-screen light and dark swaps a second, for viewers with photosensitive epilepsy.
 
 ## 4. Build
@@ -136,7 +136,7 @@ Use the app if it is installed. If not, `pip install bpy` in its own virtual env
 - Make walls at least 100 px thick or fast bodies pass through. `enableSleeping` stops jitter. Don't spawn bodies inside each other.
 - On a web page, show the settled result when `prefers-reduced-motion` is set.
 
-To film it, give the page this function and don't start its live loop when `window.__capture` is true. `capture.mjs` films any page that has `window.renderFrame`: canvas, SVG or three.js. Use plain scripts, not ES modules, because the page opens as a local file.
+To film it, give the page this function and don't start its live loop when `window.__capture` is true. `capture.mjs` films any page that has `window.renderFrame`: canvas, SVG or three.js. It serves the page's own folder to the browser, so keep images, fonts and scripts in that folder or below it. Anything outside is blocked, and the script lists what the page couldn't load. To use rendered frames, load and decode every image before you set `window.renderFrame`. Use plain scripts, not ES modules, if the page must also open with a double click.
 
 ```js
 let steps = 0; const STEP = 1000 / 120;
