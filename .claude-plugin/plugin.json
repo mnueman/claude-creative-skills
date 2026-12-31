@@ -1,8 +1,8 @@
 {
   "name": "creative-skills",
   "displayName": "Creative skills",
-  "version": "1.1.0",
-  "description": "Creative skills for Claude: motion graphics and video, posters and flyers, font pairings, color palettes, 3D websites and Bambu Lab print files.",
+  "version": "1.2.0",
+  "description": "Creative skills for Claude: Y2K chrome, acid rave and Frutiger Aero loops and posters, plus motion graphics, flyers, font pairings, color palettes, 3D websites and Bambu Lab print files.",
   "author": {
     "name": "Moses",
     "url": "https://github.com/mnueman"
@@ -11,6 +11,10 @@
   "repository": "https://github.com/mnueman/claude-creative-skills",
   "license": "MIT",
   "keywords": [
+    "y2k",
+    "chrome",
+    "acid-graphics",
+    "frutiger-aero",
     "motion-graphics",
     "video",
     "animation",

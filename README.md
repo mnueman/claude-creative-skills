@@ -1,21 +1,14 @@
-# Claude creative skills: motion graphics, posters, fonts, colors, 3D websites and 3D printing
+# Claude creative skills: Y2K chrome, acid rave and Frutiger Aero, made with code
 
-Six free [Agent Skills](https://agentskills.io) that make Claude finish creative work instead of describing it. Ask for a promo video and you get an MP4 with sound. Ask for a flyer and you get a rendered poster. They work in Claude Code and the Claude app, and the `SKILL.md` format also works in other coding agents that support it, such as Codex and Cursor.
+Give Claude a few words and a style. Get back a looping video or a poster. Every frame is rendered with code: no video generator, no After Effects.
 
-![Motion graphics reel made entirely from code by Claude: a dot becomes a background, letters slide in, a liquid chrome drop, a wave of cubes and 70,000 points](assets/motion-graphics-reel.gif)
-
-## The skills
-
-| Skill | What it does | Ask for |
+| Y2K chrome | Acid rave | Frutiger Aero |
 |---|---|---|
-| [animation-studio](skills/animation-studio) | Motion graphics and video from code: showreels, promos, logo animation, explainers, math animation, 3D characters, physics. Uses a built-in engine, Remotion, Motion Canvas, Manim, Blender or Matter.js | "Make a 15 second promo video for my app" |
-| [graphic-studio](skills/graphic-studio) | Posters, flyers, covers, YouTube thumbnails and 3D chrome lettering with real light and materials from Blender | "Design a Y2K flyer for Friday's party" |
-| [font-pairing-library](skills/font-pairing-library) | 80 open-license Google Fonts and 20 pairings, chosen by subject, with measured size, width and number alignment | "What fonts fit a coffee shop menu?" |
-| [color-palette-library](skills/color-palette-library) | 50 color palettes that pass WCAG AA contrast, with named roles, CSS variables, JSON and a contrast checker | "Pick colors for a fintech dashboard in dark mode" |
-| [award-site-builder](skills/award-site-builder) | Showy 3D websites: photoreal Blender renders, WebGL, scroll animation and 60 fps on phones | "Build a cinematic landing page for this watch" |
-| [bambu-print-files](skills/bambu-print-files) | Slices and checks 3D print files for Bambu Lab printers with the Bambu Studio command line | "Turn this STL into a file my P1S can print" |
+| ![Looping video of inflated chrome letters reading Dial Up on quilted cobalt vinyl, rendered in Blender by a Claude skill](assets/styles/y2k-chrome.gif) | ![Looping video of melting liquid metal letters reading No Sleep over acid green op-art rings, made in code by a Claude skill](assets/styles/acid-rave.gif) | ![Looping video of glossy gel letters reading Fresh Air on a grass hill with soap bubbles, rendered in Blender by a Claude skill](assets/styles/frutiger-aero.gif) |
+| `Make a Y2K chrome loop that says DIAL UP` | `Make an acid rave loop that says NO SLEEP` | `Make a Frutiger Aero loop that says FRESH AIR` |
+| [Poster](assets/styles/y2k-chrome.jpg) · [Source](skills/visual-styles/scripts/y2k_chrome.py) | [Poster](assets/styles/acid-rave.jpg) · [Source](skills/visual-styles/scripts/acid_rave.html) | [Poster](assets/styles/frutiger-aero.jpg) · [Source](skills/visual-styles/scripts/frutiger_aero.py) |
 
-Claude chooses a skill by reading its description, so you usually don't have to name one. If it misses, say "use graphic-studio".
+Copy a prompt and swap in your own words. Want another style? [Ask for it](https://github.com/mnueman/claude-creative-skills/issues).
 
 ## Install
 
@@ -30,14 +23,32 @@ Claude chooses a skill by reading its description, so you usually don't have to 
 
 ```bash
 npx skills add mnueman/claude-creative-skills
-npx skills add mnueman/claude-creative-skills --skill graphic-studio
+npx skills add mnueman/claude-creative-skills --skill visual-styles
 ```
 
 **Claude app and claude.ai:** download this repository, zip one folder from `skills/`, then open [claude.ai/plugins](https://claude.ai/plugins), press **Add**, choose **Upload plugin** and pick the ZIP. Turn on code execution in settings first. Repeat for each skill you want.
 
 **By hand:** copy any folder from `skills/` into `~/.claude/skills/`.
 
-## What it makes
+## All seven skills
+
+The styles above are one skill. Six more cover the rest of the job, from longer videos to 3D prints.
+
+| Skill | What it does | Ask for |
+|---|---|---|
+| [visual-styles](skills/visual-styles) | Looping videos and posters of your words in a named style: Y2K chrome, acid rave, Frutiger Aero | "Make a Y2K chrome loop that says DIAL UP" |
+| [animation-studio](skills/animation-studio) | Motion graphics and video from code: showreels, promos, logo animation, explainers, math animation, 3D characters, physics. Uses a built-in engine, Remotion, Motion Canvas, Manim, Blender or Matter.js | "Make a 15 second promo video for my app" |
+| [graphic-studio](skills/graphic-studio) | Posters, flyers, covers, YouTube thumbnails and 3D chrome lettering with real light and materials from Blender | "Design a Y2K flyer for Friday's party" |
+| [font-pairing-library](skills/font-pairing-library) | 80 open-license Google Fonts and 20 pairings, chosen by subject, with measured size, width and number alignment | "What fonts fit a coffee shop menu?" |
+| [color-palette-library](skills/color-palette-library) | 50 color palettes that pass WCAG AA contrast, with named roles, CSS variables, JSON and a contrast checker | "Pick colors for a fintech dashboard in dark mode" |
+| [award-site-builder](skills/award-site-builder) | Showy 3D websites: photoreal Blender renders, WebGL, scroll animation and 60 fps on phones | "Build a cinematic landing page for this watch" |
+| [bambu-print-files](skills/bambu-print-files) | Slices and checks 3D print files for Bambu Lab printers with the Bambu Studio command line | "Turn this STL into a file my P1S can print" |
+
+Claude chooses a skill by reading its description, so you usually don't have to name one. If it misses, say "use graphic-studio".
+
+## More of what they make
+
+![Motion graphics reel made entirely from code by Claude: a dot becomes a background, letters slide in, a liquid chrome drop, a wave of cubes and 70,000 points](assets/motion-graphics-reel.gif)
 
 | Chrome lettering from `graphic-studio` | Font pairings from `font-pairing-library` |
 |---|---|
@@ -46,6 +57,9 @@ npx skills add mnueman/claude-creative-skills --skill graphic-studio
 ![All 50 accessible color palettes from color-palette-library, each shown with its background, text and two button colors](assets/color-palettes.png)
 
 ## Questions
+
+**How do I make Y2K or Frutiger Aero graphics with Claude?**
+Install `visual-styles`, then name the style and your words. One or two short lines work best. The Y2K chrome and Frutiger Aero loops are rendered in Blender, which takes roughly 15 to 45 minutes on 4 processor cores with no graphics card. A poster takes a few minutes. The acid rave loop takes about a minute.
 
 **Can Claude make videos?**
 Yes. With `animation-studio`, Claude writes a program that draws every frame, renders it, adds a soundtrack and saves an MP4. It doesn't use a video generator. On 4 processor cores with no graphics card, a 1080p reel takes about 15 to 20 seconds of work per second of video.
@@ -69,6 +83,7 @@ Use `bambu-print-files`. It makes a sliced `.gcode.3mf`, because the printer and
 
 | Part | How it was checked |
 |---|---|
+| Three styles | Stills and full 4 second loops rendered, then a still of each with different words |
 | Reel engine, video capture, beat and flash checker | Rendered to MP4 on Linux with no graphics card, frames checked by eye |
 | Motion Canvas starter and render script | Rendered to MP4 with version 3.17.2 |
 | Chrome lettering | Rendered with Blender 5.3.1, portrait and landscape |
