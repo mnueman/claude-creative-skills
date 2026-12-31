@@ -1,0 +1,33 @@
+{
+  "name": "creative-skills",
+  "displayName": "Creative skills",
+  "version": "1.0.0",
+  "description": "Creative skills for Claude: motion graphics and video, posters and flyers, font pairings, color palettes, 3D websites and Bambu Lab print files.",
+  "author": {
+    "name": "Moses",
+    "url": "https://github.com/mnueman"
+  },
+  "homepage": "https://github.com/mnueman/claude-creative-skills",
+  "repository": "https://github.com/mnueman/claude-creative-skills",
+  "license": "MIT",
+  "keywords": [
+    "motion-graphics",
+    "video",
+    "animation",
+    "poster",
+    "flyer",
+    "thumbnail",
+    "graphic-design",
+    "google-fonts",
+    "font-pairing",
+    "color-palette",
+    "wcag",
+    "webgl",
+    "threejs",
+    "blender",
+    "remotion",
+    "manim",
+    "3d-printing",
+    "bambu-studio"
+  ]
+}

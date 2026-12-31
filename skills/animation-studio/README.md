@@ -1,0 +1,50 @@
+# Animation Studio: motion graphics and video skill for Claude
+
+Turns a request into a finished MP4, made from code. No After Effects, no video generator and no graphics card needed.
+
+![Motion graphics reel made from code](../../assets/motion-graphics-reel.gif)
+
+## What to ask
+
+- "Make a 15 second launch video for my app, vertical for TikTok"
+- "Animate this logo with a sound hit at the end"
+- "Explain how a cache works with moving boxes and arrows"
+- "Animate the proof of the Pythagorean theorem"
+- "Make 40 balls fall into a jar and bounce"
+
+## Install
+
+In Claude Code, this installs all six skills:
+
+```
+/plugin marketplace add mnueman/claude-creative-skills
+/plugin install creative-skills@mnueman-skills
+```
+
+Only this one, for Claude Code, Codex, Cursor and others:
+
+```bash
+npx skills add mnueman/claude-creative-skills --skill animation-studio
+```
+
+For the Claude app, see the [main page](../../README.md#install).
+
+## Questions
+
+**Which tools does it use?**
+A built-in engine for showreels and type, plus Remotion, Motion Canvas, Manim, Blender and Matter.js. It picks one from what you ask for.
+
+**Does it add sound?**
+Yes. It builds a drum bed with hits and risers on the same beat grid as the picture, or follows the tempo of a track you supply.
+
+**How long does a render take?**
+For the built-in engine, about 15 to 20 seconds of work per second of 1080p video on 4 cores.
+
+**How does it check its own work?**
+It opens a contact sheet, looks at the frames around every cut, and runs a script that finds blank frames, frozen stretches and unsafe flashing.
+
+## Files
+
+Instructions: [SKILL.md](SKILL.md). Included: `scripts/engine.js` (motion blur, glow, grain, type, points, shaders), `scripts/capture.mjs` (any web page to MP4), `scripts/sound.mjs`, `scripts/check.mjs`, `scripts/render_motion_canvas.mjs`, `assets/reel.html`, `assets/motion-canvas/`.
+
+License: MIT. Part of [Claude creative skills](../../README.md).
