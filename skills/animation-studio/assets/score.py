@@ -1,0 +1,11 @@
+from mixer import *
+start(bpm=120, beats=16)
+play('cello_short', 48, 0, .2); play('violin_tremolo', [72, 75], 0, 3.8, -24, .4, swell=3)
+for i in range(16): play('cello_short', [48, 55] if i % 4 == 0 else 48, i / 4, .2, -15 if i % 4 == 0 else -19, .8)
+rec('VSCO-2-CE/Percussion/Timpani/Rolls/Timpani3_Roll_v5*', 3.95, -8, end=True)
+hit('cinematic-slam-big', 4); play('trombone', [48, 55, 60], 4, 3.5, -10, 1); play('tuba', 36, 4, 3.5, -10, 1); play('horn', [60, 63, 67], 4, 3.5, -11, 1)
+for b in range(4, 12): kick(b)
+for b, m in ((8, 67), (9, 72), (10, 75), (11.5, 74)): play('horn', m, b, .9, -10, .9)
+play('viola', [60, 63], 8, 4, -15); play('cello', [44, 51], 8, 4, -14); fx('riser-1s-strong', 12, 0); fx('whoosh-slow-hard', 11.5, 2)
+hit('cinematic-slam-massive', 12, 5, breath=.12); play('violin', [72, 76, 84], 12, 3, -14, .9, 1.2); play('cello', [48, 55], 12, 3, -14, .9, 1.2); play('trombone', [48, 55, 60], 12, 2.5, -11, 1, .9); play('bass', 36, 12, 3, -14, rel=1.2); fx('shimmer-long-soft', 12.2, 2)
+finish('bed.wav')

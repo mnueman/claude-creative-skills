@@ -35,7 +35,7 @@ For the Claude app, see the [main page](../../README.md#install).
 A built-in engine for showreels and type, plus Remotion, Motion Canvas, Manim, Blender and Matter.js. It picks one from what you ask for.
 
 **Does it add sound?**
-Yes. It builds a drum bed with hits and risers on the same beat grid as the picture, or follows the tempo of a track you supply.
+Yes. It scores the picture from free recordings: a real orchestra, drums and studio sound effects, each placed on the same beat grid as the picture. It can also follow the tempo of a track you supply. The skill lists free sound effect, music, HDRI, texture and 3D model libraries with their licenses.
 
 **How long does a render take?**
 For the built-in engine, about 15 to 20 seconds of work per second of 1080p video on 4 cores.
@@ -45,6 +45,6 @@ It opens a contact sheet, looks at the frames around every cut, and runs a scrip
 
 ## Files
 
-Instructions: [SKILL.md](SKILL.md). Included: `scripts/engine.js` (motion blur, glow, grain, type, points, shaders), `scripts/capture.mjs` (any web page to MP4), `scripts/sound.mjs`, `scripts/check.mjs`, `scripts/render_motion_canvas.mjs`, `assets/reel.html`, `assets/motion-canvas/`.
+Instructions: [SKILL.md](SKILL.md). Included: `scripts/engine.js` (motion blur, glow, grain, type, points, shaders), `scripts/capture.mjs` (any web page to MP4), `scripts/mixer.py` and `scripts/get-sounds.sh` (soundtrack from recorded sounds), `scripts/sound.mjs` (quick drum bed), `scripts/check.mjs`, `scripts/render_motion_canvas.mjs`, `assets/reel.html`, `assets/score.py`, `assets/motion-canvas/`.
 
 License: MIT. Part of [Claude creative skills](../../README.md).

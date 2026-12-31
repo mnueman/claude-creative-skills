@@ -77,7 +77,7 @@ cp SKILL_DIR/scripts/{engine.js,capture.mjs,sound.mjs,check.mjs} SKILL_DIR/asset
 # add two font files the user may use, named display.woff2 and label.woff2
 node capture.mjs reel.html draft.mp4 SECONDS 15 960x540        # quick draft
 node capture.mjs reel.html full.mp4 SECONDS 30 1920x1080 4     # 4 browsers at once
-node sound.mjs reel.json bed.wav && ffmpeg -y -i full.mp4 -i bed.wav -af loudnorm=I=-14:TP=-1 -c:v copy -c:a aac -b:a 192k -shortest out.mp4
+python score.py && ffmpeg -y -i full.mp4 -i bed.wav -c:v copy -c:a aac -b:a 256k -shortest out.mp4   # draft sound: node sound.mjs reel.json bed.wav
 ffmpeg -y -i out.mp4 -c:v libx264 -preset slow -crf 23 -maxrate 12M -bufsize 24M -c:a copy -movflags +faststart send.mp4   # smaller file to send
 ```
 
@@ -94,7 +94,27 @@ Shots that work well, all drawn with the engine's helpers:
 | Slide-in type | `mode: 'slide'` with letters from both sides, outlined copies of the word drifting behind |
 | Burst | 130 lines from the center, tip and tail on different timers, landing on the beat with the title |
 
-**Sound.** If the user gives a track, find its tempo and use that grid. If not, `sound.mjs` builds an original drum bed from math on the same beat grid. It reads the cues in `window.reel`: tick, hit, drop, whoosh, and rise, which lasts one beat and lands on the next.
+**Sound.** Silent reels feel unfinished, and beeps made from math sound cheap. Build the track from recordings.
+
+- If the user gives a track, find its BPM and use that grid. If not, score an original one on the picture's own beats.
+- Pick the key first and give every scene a chord. Write one short tune of 3 or 4 notes, use it in the middle, and let it land home on the logo.
+- **Layer each big moment:** a low boom, a body (drum or slam), something bright (metal, glass, cymbal) and a chord. One sound alone is thin.
+- **Silence sells the hit.** `hit()` ducks everything for a breath of .05 to .13 seconds before it lands. Give each video one quiet stretch too.
+- Match the sound to the thing on screen: steel for a sword, keys for typing, cards for cards. A moving thing gets a whoosh whose sync point sits at the middle of the move.
+- Put risers and cymbal swells so they end on the hit, not start on it. Retune pitched effects to the key with `r`, a factor of 1.0595 for each semitone.
+- Leave space: no more than three things at once, lows in the middle, short notes under fast cuts, long notes under slow shots.
+
+```bash
+cp SKILL_DIR/scripts/{mixer.py,get-sounds.sh} SKILL_DIR/assets/score.py .
+pip install numpy scipy && bash get-sounds.sh     # 320 effects and a recorded orchestra, about 1 GB
+python score.py                                   # writes bed.wav and a list of every recording it used
+```
+
+`score.py` is a 16-beat example. Replace it with a score for this picture. `mixer.py` gives you `fx` (an effect with its sync point on the beat), `hit` (a big moment), `rec` (any other file; `end=True` for swells), `play` (instruments: cello, viola, violin, bass, horn, trombone, tuba, plus `_short` versions, with notes as MIDI numbers) and `kick`.
+
+You can't hear it, so measure it: the loudness jump at each cue should sit within 15 ms of its beat, the strongest notes of each scene should belong to its chord, loudness should be near -14 LUFS with peaks under -1 dB, and the limiter should rarely work. Then say plainly that it hasn't been heard.
+
+**For a quick draft, or with no network,** `sound.mjs` builds a drum bed from math on the same beat grid. It reads the cues in `window.reel`: tick, hit, drop, whoosh, and rise, which lasts one beat and lands on the next.
 
 ### Remotion
 
@@ -160,6 +180,22 @@ Rendering without an error proves nothing about the picture. Every time:
 6. Confirm size, frame rate, length and sound with `ffprobe`. You can't hear the mix, so say so.
 
 Deliver the MP4 first, then the source folder. Give the length and size in one line, and say plainly if a check was skipped.
+
+## Free asset libraries
+
+Checked December 31, 2026. Read the license file of anything you download, and keep a list of what a project used.
+
+| Need | Where | Terms |
+|---|---|---|
+| Sound effects with sync points and mixing notes | GitHub `wyzowl/sfx-kit`: 320 | CC0 |
+| More effects, and 25 music beds | GitHub `sat0oshi/free-sound-effects`: 500 MP3, `soundza/soundkit`: 225 and the beds, npm `game-sound-effects`: 997 | Sounds CC0 |
+| Orchestra | GitHub `sgossner/VSCO-2-CE` | CC0 |
+| Pianos, harp, anvil, gongs, cymbals, world percussion | GitHub `sgossner/VCSL` | CC0 |
+| Drums, loops and ambience | `etc/samples` in GitHub `sonic-pi-net/sonic-pi` | CC0 |
+| HDRI light, textures, 3D models | polyhaven.com, ambientcg.com. A few ready to install: npm `@pmndrs/assets` | CC0 |
+| Everything else | Freesound and OpenGameArt | Differs per file. Filter to CC0 |
+
+Pixabay, Mixkit and the Sonniss GDC bundles allow use inside a finished video, but don't put their raw files in a repo or a download. Skip BBC Sound Effects for anything commercial. If a site is blocked where you work, GitHub and npm copies usually aren't.
 
 ## Rules
 

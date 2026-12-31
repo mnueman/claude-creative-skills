@@ -50,7 +50,7 @@ What makes a render look real rather than computer-made:
 - **Keep the world bright for reflections and dim for light**, as the Light Path node does here. Otherwise colors wash out to pink and grey.
 - **Round every edge.** Font tools give flat faces with thin bevels. `inflate()` gives a full curve.
 - **Fill the frame.** Pick a font width that suits the shape: condensed for tall, extra wide for landscape. Let the art cover 70 percent or more.
-- **Break up the background** with folds, grain, scratches, fingerprints or a scanned surface. Free scans: Poly Haven and ambientCG, both CC0.
+- **Break up the background** with folds, grain, scratches, fingerprints or a scanned surface. Free scans, HDRI light and 3D models: polyhaven.com and ambientcg.com, both CC0. If they are blocked, npm `@pmndrs/assets` has a few HDRIs and textures.
 - **Contact.** Objects need shadows and a hint of color from what they sit on.
 - **Camera.** 50 to 85 mm, slight tilt, shallow focus. AgX color.
 - Draft at 50 percent and 24 samples (about 25 seconds here), judge, then go to full size (under 2 minutes at 1080x1350 and 48 samples).
