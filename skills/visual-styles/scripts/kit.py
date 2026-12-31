@@ -79,10 +79,22 @@ def camera(loc, look, lens, fstop=None, focus=None):
     if fstop: c.dof.use_dof = True; c.dof.aperture_fstop = fstop; c.dof.focus_distance = focus or (Vector(look) - Vector(loc)).length
     return o
 
+def gpu(s):
+    """Use a graphics card when there is one (Apple, NVIDIA, AMD or Intel). Otherwise stay on the processor."""
+    p = bpy.context.preferences.addons['cycles'].preferences
+    for kind in ('METAL', 'OPTIX', 'CUDA', 'HIP', 'ONEAPI'):
+        try: p.compute_device_type = kind; p.refresh_devices()
+        except Exception: continue
+        found = [d for d in p.devices if d.type == kind]
+        if found:
+            for d in p.devices: d.use = d.type == kind
+            s.cycles.device = 'GPU'; print('Rendering on', found[0].name); return
+    print('Rendering on the processor')
+
 def render(out, w, h, spp, first, last, frames, pose, look='AgX - Punchy', bounces=6, view='AgX'):
     """Without FIRST LAST: one still. With them: frames FIRST to LAST of the loop, as PNG files in the folder OUT."""
     s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles; c.samples = spp; c.use_denoising = True; c.max_bounces = bounces; c.transparent_max_bounces = 12
-    c.caustics_reflective = c.caustics_refractive = False; s.render.use_persistent_data = True
+    gpu(s); c.caustics_reflective = c.caustics_refractive = False; s.render.use_persistent_data = True
     s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = w, h, 100; s.view_settings.view_transform = view; s.view_settings.look = look
     if last is None: jobs = [(0, out)]
     else: os.makedirs(out, exist_ok=True); jobs = [(i, os.path.join(out, f'{i:04d}.png')) for i in range(first, last + 1)]

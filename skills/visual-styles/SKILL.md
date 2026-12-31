@@ -31,7 +31,7 @@ curl -fLO $G/titanone/TitanOne-Regular.ttf                # Frutiger Aero
 curl -fL -o display.ttf $G/anton/Anton-Regular.ttf        # Acid rave, must be named display.ttf
 ```
 
-The two Blender styles need `python3 -m venv v && v/bin/pip install bpy scipy pillow`, with the Python version that bpy asks for. No graphics card is needed.
+The two Blender styles need `python3 -m venv v && v/bin/pip install bpy scipy pillow`, with the Python version that bpy asks for. They use a graphics card when there is one, and don't need one.
 
 ## 3. Render
 
