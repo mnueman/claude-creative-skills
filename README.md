@@ -74,9 +74,9 @@ Claude made or edited every picture here with these skills. The code for the pos
 | Skill | What it does | Ask for |
 |---|---|---|
 | [motion-graphics-studio](skills/motion-graphics-studio) | Motion graphics and video from code: showreels, promos, logo animation, explainers, math animation, 3D characters, physics. Uses a built-in engine, Remotion, Motion Canvas, Manim, Blender or Matter.js | "Make a 15 second promo video for my app" |
-| [video-caption-editor](skills/video-caption-editor) | Edits footage you recorded: cuts pauses, makes vertical clips, adds captions, fixes iPhone HDR color. Fits music and voice to a finished video, and films demos of web apps | "Cut the pauses and add captions" |
+| [video-caption-editor](skills/video-caption-editor) | Edits footage you recorded: cuts pauses, makes vertical clips, adds captions, puts lists and pictures above a person talking, fixes iPhone HDR color. Fits music and voice to a finished video, and films demos of web apps | "Cut the pauses and add captions" |
 | [ui-motion](skills/ui-motion) | Animations, transitions and micro-interactions in websites and apps: builds them, fixes janky ones, finds missing feedback, and tests them in a browser | "Make this menu feel nicer" |
-| [cinematic-3d-film](skills/cinematic-3d-film) | Short films and ads that look shot with a real camera, in Blender, with a working screen in the scene | "Make an ad with my app on a laptop at night" |
+| [cinematic-3d-film](skills/cinematic-3d-film) | Short films and ads that look shot with a real camera, in Blender: outdoors under a photographed sky, one product in a dark room, small characters at work, or a desk with a working screen | "Make an ad with my app on a laptop at night" |
 | [graphic-studio](skills/graphic-studio) | Posters, flyers, covers, YouTube thumbnails and 3D chrome lettering with real light and materials from Blender | "Design a Y2K flyer for Friday's party" |
 | [y2k-visual-styles](skills/y2k-visual-styles) | Looping videos and posters of your words in a named style: Y2K chrome, acid rave, Frutiger Aero | "Make a Y2K chrome loop that says DIAL UP" |
 | [font-pairing-library](skills/font-pairing-library) | 80 open-license Google Fonts and 20 pairings, chosen by subject, with measured size, width and number alignment | "What fonts fit a coffee shop menu?" |

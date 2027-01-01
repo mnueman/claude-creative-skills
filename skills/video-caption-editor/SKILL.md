@@ -1,6 +1,6 @@
 ---
 name: video-caption-editor
-description: "Edits or finishes video that already exists, and films real web apps, from the command line with no editing app. Recorded footage: cut, trim, join, remove pauses, ums or bad takes, add captions or subtitles, turn a long video, podcast or stream into vertical clips for TikTok, Instagram Reels or YouTube Shorts, reframe 16:9 to 9:16, fix washed out iPhone HDR color, clean up sound, compress or convert. Finished video: fit a song to its exact length, place a voiceover, add click and whoosh sounds, set loudness, export for each platform. Product demo or screen recording of a website or app: drives it in a browser, zooms to each click and adds captions. Also for \"edit this\", \"make a reel out of this\", \"add music\" or \"record a demo of my app\". To make a video from nothing, such as a showreel, logo animation or explainer, use motion-graphics-studio. For a realistic 3D film use cinematic-3d-film."
+description: "Edits or finishes video that already exists, and films real web apps, from the command line with no editing app. Recorded footage: cut, trim, join, remove pauses, ums or bad takes, add captions or subtitles, put lists, numbers and pictures above a person talking, turn a long video, podcast or stream into vertical clips for TikTok, Instagram Reels or YouTube Shorts, reframe 16:9 to 9:16, fix washed out iPhone HDR color, clean up sound, compress or convert. Finished video: fit a song to its exact length, place a voiceover, add click and whoosh sounds, set loudness, export for each platform. Product demo or screen recording of a website or app: drives it in a browser, zooms to each click and adds captions. Also for \"edit this\", \"make a reel out of this\", \"add music\" or \"record a demo of my app\". To make a video from nothing, such as a showreel, logo animation or explainer, use motion-graphics-studio. For a realistic 3D film use cinematic-3d-film."
 license: MIT
 ---
 
@@ -16,6 +16,7 @@ Take these from the request or choose them and say so. Ask only when guessing wr
 |---|---|
 | "Cut out the pauses", trim, join, convert, compress | Just that, nothing else. No captions or music nobody asked for |
 | A talking-head clip to post | One best take, pauses out, 1080x1920, captions, -14 LUFS |
+| The same, but it explains, lists or shows something | Cut it first, then put graphics above the speaker: "You talking, with graphics" in section 5. Use it without being asked when the words contain a list, a number or something to see, and say so in one line |
 | Clips from a long video | Section 3. Show the shortlist, then cut the best ones |
 | Screen recording they made | Keep 16:9, or for vertical crop to the part that matters. Never crop away what is being shown |
 | A demo of a web app that runs | Section 7. Film it fresh, so it's sharp and can be made again |
@@ -81,6 +82,22 @@ ve/bin/python cut.py talk.mp4 out.mp4 --words words.json --keep 12.4-41.8 --fram
 # card.mov appears at 3.0 s
 ffmpeg -i out.mp4 -itsoffset 3.0 -i card.mov -filter_complex "[0:v][1:v]overlay=(W-w)/2:H*0.1:eof_action=pass[v]" -map "[v]" -map 0:a? -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a copy -movflags +faststart card.mp4
 ```
+
+**You talking, with graphics.** For a video that explains, lists or shows something. The speaker fills the picture to open and close. When there is something to see, they shrink into a rounded window and the cards arrive above them, each on its own word. Captions run all through, with the spoken word highlighted.
+
+```bash
+cp SKILL_DIR/scripts/present.py . && ve/bin/pip install -q pillow && ve/bin/python words.py cut.mp4 cut.json                     # the words again, timed to the finished cut
+ve/bin/python present.py cut.mp4 out.mp4 --words cut.json --cards cards.json --font bold.ttf --accent 6A3FD6 --paper F6F4EE
+```
+```json
+[{"at": "three", "until": 8.9, "title": "Why it looks fake", "items": [{"text": "Wrong light", "on": "light"}, {"text": "Empty air", "on": "air"}]},
+ {"at": "21", "until": 13, "title": "One frame takes", "big": "21 s"}, {"at": "this#2", "until": 17, "title": "The result", "image": "shot.png"}]
+```
+
+- A time is a second, or a spoken word. `this#2` is the second time it's said. A card needs at least a second, and it stops if something would arrive too late to read.
+- Read the transcript and put a card only where the words name a list, a number or a thing to look at: one every 8 to 15 seconds, with the full face in between. Item text is a short form of what's said, never the same sentence. Four items at most.
+- `--still 7.8` writes one picture to check. Look at one inside every card first. `--face 0.5,0.38` is where the face sits in the picture, across and down. `--size 1920x1080` puts the speaker beside the cards.
+- Cut the clip without captions first, or they show twice. HDR goes through `cut.py` first. Tested with a drawn stand-in at 1080x1920 and 1920x1080, about 2.5 seconds of work for each second. Not yet tried on real footage.
 
 Music, narration and sound effects go on last, in one pass, with `finish.py` (`pip install librosa==1.1.0`):
 

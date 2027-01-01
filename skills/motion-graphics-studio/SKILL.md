@@ -8,7 +8,18 @@ license: MIT
 
 Make finished motion, not a script the user has to run. Pick one tool, build, look at real frames, fix, deliver the file. Work in a new project folder. Files named below live in this skill's `scripts/` and `assets/` folders. Copy them into the project instead of retyping them.
 
-## 1. Pick the tool
+## 1. Work out what you're making, then pick the tool
+
+The user shouldn't have to know which look to ask for. Settle three things from the request: what it's about, who will see it and where, and what they should do or feel after. Pick one look, use only what it needs, and say the choice in one line with the reason: "A post about a leaked key, for people scrolling past, so a 30 second story in your blog's colors." Ask one question only when two looks fit and the wrong one would waste the work.
+
+| It is about | Look |
+|---|---|
+| Work to show off, a launch, energy | Showreel: big type, 3D objects, cuts on the beat |
+| An idea, a post, a finding | One story in one scene that keeps changing, calm, few words, the main thing always in the middle |
+| How something works, or numbers | Explainer: diagrams drawn step by step |
+| A mood, a memory, music | Retro or handmade loop, limited colors, no message to read |
+| A place, a product or a moment that should feel real | The `cinematic-3d-film` skill |
+| The user talking, or an app that runs | The `video-caption-editor` skill |
 
 | The request | Tool |
 |---|---|
@@ -16,7 +27,6 @@ Make finished motion, not a script the user has to run. Pick one tool, build, lo
 | Promo or social clip with data, graphics over a clip, or many versions of one video | **Remotion** |
 | How something works, with diagrams, arrows, code and step by step reveals | **Motion Canvas** |
 | Equations, graphs, geometry, proofs, vectors, probability | **Manim** |
-| A film or ad that should look shot with a real camera | The `cinematic-3d-film` skill, if installed |
 | Other 3D scenes, rigged characters, walk cycles, product turntables | **Blender** |
 | Things that fall, stack, bounce, swing or can be dragged, in 2D | **Matter.js** |
 

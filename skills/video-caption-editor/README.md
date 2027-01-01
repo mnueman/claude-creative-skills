@@ -5,6 +5,7 @@ Turns recorded footage into a finished video: pauses out, face in frame, caption
 ## What to ask
 
 - "Cut the pauses out of this talking-head video and add captions"
+- "Put the list up next to me while I say it"
 - "Find the three best clips in this podcast and make them vertical"
 - "My iPhone video looks washed out, fix it"
 - "Make this video smaller without it looking bad"
@@ -50,6 +51,6 @@ ffmpeg and Python. It installs OpenCV to find faces, faster-whisper for the word
 
 ## Files
 
-Instructions: [SKILL.md](SKILL.md). Included: `scripts/cut.py` (cut, crop, captions, HDR to normal color, loudness), `scripts/words.py` (speech to timed words), `scripts/finish.py` (music, narration and sound effects), `scripts/record.mjs` and `scripts/demo.py` (film a web app).
+Instructions: [SKILL.md](SKILL.md). Included: `scripts/cut.py` (cut, crop, captions, HDR to normal color, loudness), `scripts/words.py` (speech to timed words), `scripts/present.py` (lists, numbers and pictures above a person talking), `scripts/finish.py` (music, narration and sound effects), `scripts/record.mjs` and `scripts/demo.py` (film a web app).
 
 License: MIT. Part of [Claude creative skills](../../README.md).

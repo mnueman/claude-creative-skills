@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><canvas id=c width=640 height=480></canvas><script>
+// an old set warming up: dot, line, picture, noise clearing, then the card
+const c=document.getElementById('c'),x=c.getContext('2d'),T=document.createElement('canvas');T.width=640;T.height=480;const g=T.getContext('2d');
+const rnd=s=>()=>((s=Math.imul(s^s>>>15,s|1)^(s+Math.imul(s^s>>>7,s|61)))>>>0)/4294967296, cl=v=>Math.max(0,Math.min(1,v)), e=v=>v*v*(3-2*v);
+window.renderFrame=(f,fps)=>{const t=f/fps-1.2,R=rnd(f*7919+13);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#000';x.fillRect(0,0,640,480);if(t<0)return;
+ const open=e(cl((t-.14)/.22)),clear=e(cl((t-.75)/.9));
+ // the card
+ g.globalAlpha=1;const q=g.createLinearGradient(0,0,0,480);q.addColorStop(0,'#f0a04a');q.addColorStop(.55,'#e2673a');q.addColorStop(1,'#7c2b33');g.fillStyle=q;g.fillRect(0,0,640,480);
+ g.fillStyle='#ffe9bd';g.beginPath();g.arc(320,258,112,Math.PI,0);g.fill();g.fillStyle='#54202c';g.fillRect(0,258,640,222);g.fillStyle='#ffe9bd';[0,1,2,3].forEach(i=>g.fillRect(238+i*16,270+i*16,164-i*32,6));
+ g.textAlign='center';g.font='700 62px "Liberation Serif",Georgia,serif';g.fillText('Stay tuned',320,412);
+ // noise over it
+ const im=g.getImageData(0,0,640,480),d=im.data,n=1-clear*.93,roll=Math.floor((1-cl((t-.6)/.8))**2*480*2.2);const src=new Uint8ClampedArray(d);
+ for(let y=0;y<480;y+=2){const jy=Math.floor((R()-.5)*26*n*n),sy=(y+roll)%480;for(let X=0;X<640;X+=2){const v=R()*235,sx=Math.max(0,Math.min(638,X+jy)),o=(sy*640+sx)*4;for(let b=0;b<2;b++)for(let a=0;a<2;a++){const p=((y+b)*640+X+a)*4,l=b?.72:1;d[p]=(src[o]*(1-n)+v*n*.86)*l;d[p+1]=(src[o+1]*(1-n)+v*n*.93)*l;d[p+2]=(src[o+2]*(1-n)+v*n*1.06)*l}}}
+ g.putImageData(im,0,0);
+ const h=Math.max(3,480*open),w=640*e(cl(t/.14));x.filter='blur(1.6px)';x.globalAlpha=open<1?1:.9+.1*R();x.drawImage(T,320-w/2,240-h/2,w,h);x.globalCompositeOperation='lighter';x.globalAlpha=.13;x.drawImage(T,326-w/2,240-h/2,w,h);x.globalCompositeOperation='source-over';x.filter='none';if(open<1){x.globalAlpha=1-open;x.fillStyle='#eef6ff';x.fillRect(320-w/2,240-h/2,w,h)}
+ // dark rounded corners of the tube
+ x.globalAlpha=1;const v=x.createRadialGradient(320,240,120,320,240,420);v.addColorStop(0,'#0000');v.addColorStop(1,'#000e');x.fillStyle=v;x.fillRect(0,0,640,480);x.globalCompositeOperation='destination-in';x.fillStyle='#000';x.beginPath();x.roundRect(6,6,628,468,54);x.fill();x.globalCompositeOperation='destination-over';x.fillStyle='#000';x.fillRect(0,0,640,480)};
+window.renderFrame(0,24)</script>

@@ -10,6 +10,7 @@ for a in sys.argv[1:]:
         g = f['gltf'][res]['gltf']; save(g['url'], f'{d}/model.gltf')
         for p, v in g['include'].items():
             if '..' not in p: save(v['url'], f'{d}/{p}')
+        if 'Alpha' in f: save(f['Alpha'][res]['png']['url'], f'{d}/alpha.png')   # leaf shapes. The model file leaves them out, and without them a bush is a pile of cards
     elif kind == 0: save(f['hdri'][res]['hdr']['url'], f'{d}/sky.hdr')
     else:                                                               # a surface: color, roughness, bumps
         for key, out in (('Diffuse', 'color'), ('Rough', 'rough'), ('nor_gl', 'normal')): save(f[key][res]['jpg']['url'], f'{d}/{out}.jpg')
