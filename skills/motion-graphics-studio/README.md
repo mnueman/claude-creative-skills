@@ -1,4 +1,4 @@
-# Animation Studio: motion graphics and video skill for Claude
+# Motion Graphics Studio: video and animation skill for Claude
 
 Turns a request into a finished MP4, made from code. No After Effects, no video generator and no graphics card needed.
 
@@ -24,7 +24,7 @@ In Claude Code, this installs all ten skills:
 Only this one, for Claude Code, Codex, Cursor and others:
 
 ```bash
-npx skills add mnueman/claude-creative-skills --skill animation-studio
+npx skills add mnueman/claude-creative-skills --skill motion-graphics-studio
 ```
 
 For the Claude app, see the [main page](../../README.md#install).
@@ -44,7 +44,7 @@ For the built-in engine, 1 to 2 seconds of work for each 4K frame on 4 cores wit
 It opens a contact sheet, looks at the frames around every cut, and runs a script that finds blank frames, frozen stretches and unsafe flashing.
 
 **Can it edit a video I recorded?**
-That is [video-editor](../video-editor). For 3D that looks filmed, see [cinematic-3d-film](../cinematic-3d-film).
+That is [video-caption-editor](../video-caption-editor). For 3D that looks filmed, see [cinematic-3d-film](../cinematic-3d-film).
 
 ## Files
 

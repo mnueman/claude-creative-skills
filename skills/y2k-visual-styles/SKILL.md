@@ -1,10 +1,10 @@
 ---
-name: visual-styles
-description: "Makes looping videos and posters of the user's words in a named retro style: Y2K chrome, acid rave or Frutiger Aero. Use when the user names one of these styles, or asks for Y2K, McBling, chrome or inflated 3D letters, liquid metal, acid graphics, a 90s rave flyer, glossy aqua or gel letters, bubbles and grass, or a 2000s nostalgia look for a clip, title, cover, flyer or post. Each style ships as a tested script that renders a still or a seamless 4 second loop. For a design with no named style use graphic-studio, and for longer videos use animation-studio."
+name: y2k-visual-styles
+description: "Makes looping videos and posters of the user's words in a named retro style: Y2K chrome, acid rave or Frutiger Aero. Use when the user names one of these styles, or asks for Y2K, McBling, chrome or inflated 3D letters, liquid metal, acid graphics, a 90s rave flyer, glossy aqua or gel letters, bubbles and grass, or a 2000s nostalgia look for a clip, title, cover, flyer or post. Each style ships as a tested script that renders a still or a seamless 4 second loop. For a design with no named style use graphic-studio, and for longer videos use motion-graphics-studio."
 license: MIT
 ---
 
-# Visual styles
+# Y2K visual styles
 
 Each style is a finished scene that takes the user's words. Render it, look at it, fit it to the job, deliver the file. Don't redraw the look from scratch.
 
@@ -74,6 +74,6 @@ Small text goes over the art in HTML, in a face that fits the object the art com
 
 ## 5. Deliver
 
-Send the MP4 or PNG first, then the source folder. Give the size and length. The loops are silent: `animation-studio` can score one.
+Send the MP4 or PNG first, then the source folder. Give the size and length. The loops are silent: `motion-graphics-studio` can score one.
 
 Don't copy a known character, brand or living artist's piece, and don't publish or post for the user.

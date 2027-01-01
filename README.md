@@ -2,9 +2,9 @@
 
 Ten free [Agent Skills](https://agentskills.io) that make Claude finish creative work instead of describing it. Ask for a promo video and you get an MP4 with sound. Ask for a flyer and you get a rendered poster. They work in Claude Code and the Claude app, and the `SKILL.md` format also works in other coding agents that support it, such as Codex and Cursor.
 
-<p align="center"><a href="skills/animation-studio"><img src="assets/motion-graphics-reel.gif" width="100%" alt="Motion graphics reel made entirely from code by Claude: a dot becomes a background, letters slide in, a liquid chrome drop, a wave of cubes and 70,000 points"></a></p>
+<p align="center"><a href="skills/motion-graphics-studio"><img src="assets/motion-graphics-reel.gif" width="100%" alt="Motion graphics reel made entirely from code by Claude: a dot becomes a background, letters slide in, a liquid chrome drop, a wave of cubes and 70,000 points"></a></p>
 
-<p align="center"><b><a href="skills/animation-studio">animation-studio</a></b>: "Make a 15 second promo video for my app"</p>
+<p align="center"><b><a href="skills/motion-graphics-studio">motion-graphics-studio</a></b>: "Make a 15 second promo video for my app"</p>
 
 <table>
 <tr>
@@ -31,8 +31,8 @@ Ten free [Agent Skills](https://agentskills.io) that make Claude finish creative
 "Make a twisted plant pot my P1S can print without supports"
 </td>
 <td width="33%" valign="top">
-<a href="skills/video-editor"><img src="assets/examples/captions.gif" width="100%" alt="A scene from the 1940 film His Girl Friday, cropped to follow the speaker, with each word of the caption turning yellow as it is said"></a><br>
-<b><a href="skills/video-editor">video-editor</a></b><br>
+<a href="skills/video-caption-editor"><img src="assets/examples/captions.gif" width="100%" alt="A scene from the 1940 film His Girl Friday, cropped to follow the speaker, with each word of the caption turning yellow as it is said"></a><br>
+<b><a href="skills/video-caption-editor">video-caption-editor</a></b><br>
 "Crop this to the person talking and caption every word"
 </td>
 <td width="33%" valign="top">
@@ -43,8 +43,8 @@ Ten free [Agent Skills](https://agentskills.io) that make Claude finish creative
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="skills/visual-styles"><img src="assets/styles/y2k-chrome.gif" width="100%" alt="Looping video of inflated chrome letters reading Dial Up on quilted cobalt vinyl"></a><br>
-<b><a href="skills/visual-styles">visual-styles</a></b><br>
+<a href="skills/y2k-visual-styles"><img src="assets/styles/y2k-chrome.gif" width="100%" alt="Looping video of inflated chrome letters reading Dial Up on quilted cobalt vinyl"></a><br>
+<b><a href="skills/y2k-visual-styles">y2k-visual-styles</a></b><br>
 "Make a Y2K chrome loop that says DIAL UP"
 </td>
 <td width="33%" valign="top">
@@ -66,11 +66,11 @@ Claude made or edited every picture here with these skills. The code for the pos
 
 | Skill | What it does | Ask for |
 |---|---|---|
-| [animation-studio](skills/animation-studio) | Motion graphics and video from code: showreels, promos, logo animation, explainers, math animation, 3D characters, physics. Uses a built-in engine, Remotion, Motion Canvas, Manim, Blender or Matter.js | "Make a 15 second promo video for my app" |
-| [video-editor](skills/video-editor) | Edits footage you recorded: cuts pauses, makes vertical clips, adds captions, fixes iPhone HDR color, levels the sound | "Cut the pauses and add captions" |
+| [motion-graphics-studio](skills/motion-graphics-studio) | Motion graphics and video from code: showreels, promos, logo animation, explainers, math animation, 3D characters, physics. Uses a built-in engine, Remotion, Motion Canvas, Manim, Blender or Matter.js | "Make a 15 second promo video for my app" |
+| [video-caption-editor](skills/video-caption-editor) | Edits footage you recorded: cuts pauses, makes vertical clips, adds captions, fixes iPhone HDR color, levels the sound | "Cut the pauses and add captions" |
 | [cinematic-3d-film](skills/cinematic-3d-film) | Short films and ads that look shot with a real camera, in Blender, with a working screen in the scene | "Make an ad with my app on a laptop at night" |
 | [graphic-studio](skills/graphic-studio) | Posters, flyers, covers, YouTube thumbnails and 3D chrome lettering with real light and materials from Blender | "Design a Y2K flyer for Friday's party" |
-| [visual-styles](skills/visual-styles) | Looping videos and posters of your words in a named style: Y2K chrome, acid rave, Frutiger Aero | "Make a Y2K chrome loop that says DIAL UP" |
+| [y2k-visual-styles](skills/y2k-visual-styles) | Looping videos and posters of your words in a named style: Y2K chrome, acid rave, Frutiger Aero | "Make a Y2K chrome loop that says DIAL UP" |
 | [font-pairing-library](skills/font-pairing-library) | 80 open-license Google Fonts and 20 pairings, chosen by subject, with measured size, width and number alignment | "What fonts fit a coffee shop menu?" |
 | [color-palette-library](skills/color-palette-library) | 50 color palettes that pass WCAG AA contrast, with named roles, CSS variables, JSON and a contrast checker | "Pick colors for a fintech dashboard in dark mode" |
 | [design-directions](skills/design-directions) | Three different designs side by side on one page, so you can pick before anything is built | "Show me three directions for my site" |
@@ -79,7 +79,7 @@ Claude made or edited every picture here with these skills. The code for the pos
 
 Claude chooses a skill by reading its description, so you usually don't have to name one. If it misses, say "use graphic-studio".
 
-**Which one for video?** If you already have footage, `video-editor`. If the video starts from nothing, `animation-studio`. If it should look filmed, `cinematic-3d-film`.
+**Which one for video?** If you already have footage, `video-caption-editor`. If the video starts from nothing, `motion-graphics-studio`. If it should look filmed, `cinematic-3d-film`.
 
 ## Install
 
@@ -103,7 +103,7 @@ npx skills add mnueman/claude-creative-skills --skill graphic-studio
 
 ## More of what it makes
 
-| Acid rave loop from `visual-styles` | Frutiger Aero loop from `visual-styles` | Chrome poster from `graphic-studio` |
+| Acid rave loop from `y2k-visual-styles` | Frutiger Aero loop from `y2k-visual-styles` | Chrome poster from `graphic-studio` |
 |---|---|---|
 | ![Looping video of melting liquid metal letters reading No Sleep over acid green op-art rings](assets/styles/acid-rave.gif) | ![Looping video of glossy gel letters reading Fresh Air on a grass hill with soap bubbles](assets/styles/frutiger-aero.gif) | ![Poster with inflated 3D chrome letters reading After Hours over red satin, rendered in Blender by Claude](assets/chrome-poster.jpg) |
 
@@ -118,16 +118,16 @@ npx skills add mnueman/claude-creative-skills --skill graphic-studio
 ## Questions
 
 **Can Claude make videos?**
-Yes. With `animation-studio`, Claude writes a program that draws every frame, renders it, adds a soundtrack and saves an MP4. It doesn't use a video generator. On 4 processor cores with no graphics card, a 4K frame takes about 1 to 2 seconds of work.
+Yes. With `motion-graphics-studio`, Claude writes a program that draws every frame, renders it, adds a soundtrack and saves an MP4. It doesn't use a video generator. On 4 processor cores with no graphics card, a 4K frame takes about 1 to 2 seconds of work.
 
 **Can Claude edit my own video?**
-Yes, with `video-editor`. It cuts on the spoken words, keeps the face in frame, adds captions and sets the loudness, without an editing app.
+Yes, with `video-caption-editor`. It cuts on the spoken words, keeps the face in frame, adds captions and sets the loudness, without an editing app.
 
 **How do I stop Claude's designs from looking AI-made?**
 Give it a decision to make before it draws. `graphic-studio` makes Claude choose one idea, one material and one light, render it with real reflections, and then criticize and fix its own picture. `font-pairing-library` stops the habit of using the same few fonts for everything.
 
 **How do I make Y2K or Frutiger Aero graphics with Claude?**
-Install `visual-styles`, then name the style and your words. One or two short lines work best. The Y2K chrome and Frutiger Aero loops are rendered in Blender: 2 to 4 minutes on an NVIDIA RTX 3070, 4 to 7 minutes on an Apple M4, and roughly 15 to 45 minutes at a smaller size with no graphics card. A poster takes seconds on a graphics card and a few minutes without one. The acid rave loop takes about a minute.
+Install `y2k-visual-styles`, then name the style and your words. One or two short lines work best. The Y2K chrome and Frutiger Aero loops are rendered in Blender: 2 to 4 minutes on an NVIDIA RTX 3070, 4 to 7 minutes on an Apple M4, and roughly 15 to 45 minutes at a smaller size with no graphics card. A poster takes seconds on a graphics card and a few minutes without one. The acid rave loop takes about a minute.
 
 **Do I need Blender or a graphics card?**
 No. When a job needs Blender, the skill installs it as a Python package and renders on the processor. A graphics card makes it faster.
@@ -152,7 +152,7 @@ Use `bambu-print-files`. It makes a sliced `.gcode.3mf`, because the printer and
 | Desk film | One shot of a 14.5 second test film, rendered at a small size |
 | Three styles | Stills and full 4 second loops rendered, then a still of each with different words |
 | Reel engine, video capture, beat and flash checker | Rendered to MP4 on Linux with no graphics card, frames checked by eye |
-| Video editor | `cut.py` run on speech, silent and sideways HDR phone-style clips, frames and loudness checked. The speech to text step, `words.py`, was not run |
+| Video caption editor | `cut.py` run on speech, silent and sideways HDR phone-style clips, frames and loudness checked. The speech to text step, `words.py`, was not run |
 | Cinematic film scripts | Used for a five-shot 3D desk film, rough version checked. The screen capture script was run again after its last change |
 | Design compare page | Opened at desktop and phone width with no errors |
 | Motion Canvas starter and render script | Rendered to MP4 with version 3.17.2 |
