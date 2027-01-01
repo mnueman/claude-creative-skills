@@ -131,7 +131,7 @@ Plan first: three things at most, each one where the screen visibly changes. Sta
 `record.mjs` drives the app and saves sharp frames with a log of every click. `demo.py` turns them into a film with a camera, a large smooth cursor and captions.
 
 ```bash
-node record.mjs story.json shots && ve/bin/python demo.py shots demo.mp4 --font font.ttf      # Playwright, opencv, pillow
+node record.mjs story.json shots && ve/bin/python demo.py shots demo.mp4 --font font.ttf      # needs npm i playwright@1.66.1, pip install opencv-python-headless pillow
 ve/bin/python finish.py demo.mp4 final.mp4 --music song.wav --sounds demo.sounds.json
 ```
 

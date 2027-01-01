@@ -156,7 +156,7 @@ Measure it. Don't guess from memory of how such things usually move. Copy how it
 
 ## 9. Check it
 
-Copy `scripts/probe.mjs` to a folder with Playwright (`npm i playwright && npx playwright install chromium`). Use demo data and a local copy, because it really clicks.
+Copy `scripts/probe.mjs` to a folder with Playwright (`npm i playwright@1.66.1 && npx playwright install chromium`). Use demo data and a local copy, because it really clicks.
 
 It lists what animates and for how long, freezes it at six moments on one picture, turns it around halfway to see if it jumps, and runs it again with reduced motion and without JavaScript.
 
