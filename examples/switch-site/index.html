@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What's under a key</title>
+<meta name="description" content="Scroll to take a mechanical keyboard switch apart, then put it back and press it.">
+<style>
+@font-face{font-family:PlexSerif;src:url(fonts/serif.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:PlexMono;src:url(fonts/mono.woff2);font-weight:500;font-display:swap}
+:root{--bg:#DAD7E6;--ink:#1B2350;--soft:#4B5179;--red:#C21F12}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.45 PlexMono,monospace;overflow-x:clip}
+#track{height:640vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas{position:absolute;left:50%;top:0;height:100%;aspect-ratio:4/5;transform:translateX(-50%)}
+h1,h2{font:500 clamp(3.4rem,13.2vw,11.5rem)/.9 PlexSerif,serif;letter-spacing:-.045em;text-wrap:balance}
+#hero{position:absolute;left:5vw;right:5vw;top:5vh}
+#hero p{position:absolute;right:0;top:calc(100svh - 15vh);width:15em;text-align:right}
+#end{position:absolute;left:5vw;right:5vw;top:5vh;visibility:hidden}
+#end h2{font-size:clamp(3rem,10.5vw,9rem)}
+#press{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);visibility:hidden;font:inherit;font-size:20px;color:#fff;background:var(--red);border:0;border-radius:10px;padding:17px 30px;cursor:pointer;touch-action:manipulation}
+#press{white-space:nowrap}
+#press:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#press:active{transform:translateX(-50%) translateY(2px)}
+.tag{position:absolute;width:min(23vw,15.5rem);opacity:0;will-change:opacity}
+.tag b{display:block;font:500 clamp(1.45rem,3.4vw,2.5rem)/1 PlexSerif,serif;letter-spacing:-.025em;margin-bottom:.35rem}
+.tag.l{left:5vw}.tag.r{right:5vw}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+line{stroke:var(--ink);stroke-width:1.5}circle{fill:var(--ink)}
+footer{padding:12vh 5vw;max-width:62ch;color:var(--soft)}
+@media(min-aspect-ratio:11/10){h1,h2,#end h2{font-size:min(11vw,21vh)}#hero h1,#end h2{max-width:3.6em;position:absolute;top:13vh}#hero p{right:auto;left:0;text-align:left;top:78vh}}
+@media(max-width:640px){body{font-size:13px;line-height:1.35}.tag{width:27vw;font-size:0}.tag b{font-size:19px}canvas{height:78%;top:13%}}
+</style>
+<main id="track"><div id="stage">
+  <div id="hero"><h1>What's under a key</h1><p>Scroll to take one apart.</p></div>
+  <canvas width="1000" height="1250" role="img" aria-label="A red keycap on a clear keyboard switch, separating into six parts as you scroll"></canvas>
+  <svg aria-hidden="true"></svg>
+  <div id="tags"></div>
+  <div id="end"><h2>Now press it</h2></div>
+  <button id="press">Press the key</button>
+</div></main>
+<footer>A made-up switch, modeled in Blender by Claude with the award-site-builder skill. The page plays 82 rendered frames: 72 to open it and 10 to press it.</footer>
+<script src="marks.js"></script>
+<script>
+const OPEN = 72, PRESS = 10, PARTS = [
+  ['cap', 'l', 'Keycap', 'What your finger touches. The top is scooped so it finds the middle.'],
+  ['stem', 'r', 'Stem', 'Slides straight down when you press.'],
+  ['top', 'l', 'Clear housing', 'Keeps the stem from wobbling.'],
+  ['spring', 'r', 'Spring', 'Pushes the key back up.'],
+  ['leaf', 'l', 'Contact', 'Two copper leaves touch, and the keyboard knows.'],
+  ['base', 'r', 'Base', 'Holds it together. Two pins go into the board.']];
+const $ = s => document.querySelector(s), cv = $('canvas'), x = cv.getContext('2d'), svg = $('svg'), NS = 'http://www.w3.org/2000/svg';
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (p, a, b) => clamp((p - a) / (b - a)), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const img = Array.from({length: OPEN + PRESS}, (_, i) => { const m = new Image(); m.src = `frames/${String(i).padStart(3, '0')}.webp`; return m; });
+const ok = m => m.complete && m.naturalWidth;
+const tags = PARTS.map(([id, side, name, text], i) => { const t = document.createElement('div'); t.className = 'tag ' + side; t.innerHTML = `<b>${name}</b>${text}`; $('#tags').append(t);
+  const g = document.createElementNS(NS, 'g'), l = document.createElementNS(NS, 'line'), c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 4); g.append(l, c); svg.append(g); return {id, side, t, g, l, c, i}; });
+let box, W, H, top0, len; const measure = () => { W = innerWidth; H = $('#stage').clientHeight; const b = cv.getBoundingClientRect(), s = $('#stage').getBoundingClientRect(); box = {x: W / 2 - b.width / 2, y: cv.offsetTop + (W / H > 1.1 ? .02 : 0) * b.height, w: b.width, h: b.height}; top0 = $('#track').offsetTop; len = $('#track').offsetHeight - H; last = ''; };
+let p = 0, pressAt = -1, last = '';
+function frame(f) { const a = Math.floor(f), m = f - a, A = img[a], B = img[Math.min(a + 1, OPEN - 1)]; if (!ok(A)) return; x.clearRect(0, 0, 1000, 1250); x.globalAlpha = 1; x.drawImage(A, 0, 0, 1000, 1250); if (m > .02 && a < OPEN - 1 && ok(B)) { x.globalAlpha = m; x.drawImage(B, 0, 0, 1000, 1250); x.globalAlpha = 1; } }
+function draw(now) {
+  const q = seg(p, .05, .42) * (1 - seg(p, .74, .92)), up = seg(p, .74, .92);
+  let f = q * (OPEN - 1); if (pressAt >= 0) { const t = (now - pressAt) / 26; if (t >= PRESS - 1) pressAt = -1; else f = OPEN + Math.floor(t); }
+  const key = [f.toFixed(2), p.toFixed(4), W, H].join(); if (key === last) return; last = key; frame(f);
+  $('#hero').style.opacity = 1 - seg(p, .03, .10); $('#hero').style.transform = `translateY(${-seg(p, .02, .12) * 14}vh)`;
+  const e = seg(p, .88, .95); $('#end').style.visibility = $('#press').style.visibility = e > .01 ? 'visible' : 'hidden'; $('#end').style.opacity = $('#press').style.opacity = e; $('#end').style.transform = `translateY(${(1 - e) * 6}vh)`;
+  const h = 1 - seg(p, .02, .16), wide = W / H > 1.1, side = wide ? W * .2 * Math.max(h, up) : 0;                                    // wide screens: words left, switch right
+  cv.style.transform = `translate(calc(-50% + ${side}px), ${wide ? 2 : 9 * h + 4 * e}%)`; $('#press').style.marginLeft = side + 'px';
+  const i0 = Math.round(Math.min(f, OPEN - 1)), mk = MARKS[i0];
+  for (const t of tags) { const o = seg(p, .36 + t.i * .035, .40 + t.i * .035) * (1 - seg(p, .74, .77)); t.t.style.opacity = o; t.g.style.opacity = o; if (!o) continue;
+    const s = t.side === 'l' ? -1 : 1, [mx, my] = mk[t.id], px = box.x + box.w * (mx + s * REACH[t.id]), py = box.y + box.h * (1 - my), r = t.t.getBoundingClientRect(), ty = clamp(py - 14, 10, H - r.height - 10);
+    t.t.style.top = ty + 'px'; const ex = s < 0 ? r.right + 6 : r.left - 6; t.l.setAttribute('x1', ex); t.l.setAttribute('x2', ex + (px - ex) * o); t.l.setAttribute('y1', py); t.l.setAttribute('y2', py); t.c.setAttribute('cx', px); t.c.setAttribute('cy', py); }
+}
+const target = () => clamp((scrollY - top0) / len);
+function loop(now) { const t = target(); p += still ? t - p : (t - p) * .14; if (Math.abs(t - p) < 1e-4) p = t; draw(now); requestAnimationFrame(loop); }
+const press = () => { if (pressAt < 0) pressAt = performance.now(); };
+$('#press').onclick = press; addEventListener('keydown', e => { if (e.code === 'Space' && p > .88 && document.activeElement !== $('#press')) { e.preventDefault(); press(); } });
+addEventListener('resize', measure); document.fonts.ready.then(measure); measure();
+window.renderAt = (v, t = -1) => { p = v; last = ''; if (t >= 0) { pressAt = 0; draw(t * 26); pressAt = -1; } else draw(0); };      // for screenshots
+if (!window.__capture) requestAnimationFrame(loop);
+</script>
+</html>

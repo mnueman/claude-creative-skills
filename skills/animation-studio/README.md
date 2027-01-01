@@ -14,7 +14,7 @@ Turns a request into a finished MP4, made from code. No After Effects, no video 
 
 ## Install
 
-In Claude Code, this installs all nine skills:
+In Claude Code, this installs all ten skills:
 
 ```
 /plugin marketplace add mnueman/claude-creative-skills

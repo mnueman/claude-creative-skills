@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pick a direction</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#ececea;color:#171717;font:16px/1.45 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:1;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 20px;background:#ececea}
+h1{font-size:18px;margin:0}button{font:inherit;min-height:44px;padding:0 16px;border:1px solid #171717;border-radius:8px;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true],.pick{background:#171717;color:#fff}:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+main{display:grid;gap:28px;padding:12px 20px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+main.phone{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.view{position:relative;overflow:hidden;background:#fff;border-radius:6px;width:100%}iframe{position:absolute;inset:0 auto auto 0;border:0;transform-origin:0 0}
+h2{font-size:20px;margin:14px 0 2px}p{margin:0 0 12px;max-width:60ch}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}a{color:inherit}</style>
+<header><h1>Pick a direction</h1><div class="row"><button id="d" aria-pressed="true">Desktop</button><button id="p" aria-pressed="false">Phone</button></div></header><main id="m"></main>
+<script>
+const LOOKS=[ // file, name, one line on the idea, what it costs or risks
+ ['a.html','1. Departure board','Split-flap rows like a station sign.','Long words have to fit sixteen flaps.'],
+ ['b.html','2. Sea chart','The crossing drawn on a depth chart.','The chart needs redrawing for each route.'],
+ ['c.html','3. Paper ticket','The whole page is the ticket.','Loud, so inner pages need a calmer version.']];
+const m=document.getElementById('m'),sizes={d:[1440,900],p:[390,844]};let now='d';
+for(const [f,n,idea,risk] of LOOKS){const s=document.createElement('section');s.innerHTML='<div class="view"><iframe loading="eager"></iframe></div><h2></h2><p></p><div class="row"><button class="pick">Choose this</button><a target="_blank">Open full size</a></div>';
+ s.querySelector('iframe').src=f;s.querySelector('iframe').title=n;s.querySelector('h2').textContent=n;s.querySelector('p').textContent=idea+' '+risk;s.querySelector('a').href=f;
+ s.querySelector('.pick').onclick=async e=>{const t='Go with '+n;try{await navigator.clipboard.writeText(t);e.target.textContent='Copied. Paste it in the chat'}catch{e.target.textContent='Tell me: '+t}};m.append(s)}
+function fit(){const [w,h]=sizes[now];m.className=now=='p'?'phone':'';for(const v of document.querySelectorAll('.view')){const box=Math.min(v.parentNode.clientWidth,now=='p'?390:1e4),k=box/w;v.style.width=box+'px';v.style.height=h*k+'px';const i=v.firstChild;i.style.width=w+'px';i.style.height=h+'px';i.style.transform=`scale(${k})`}}
+for(const b of ['d','p'])document.getElementById(b).onclick=()=>{now=b;for(const x of ['d','p'])document.getElementById(x).setAttribute('aria-pressed',x==b);fit()};
+addEventListener('resize',fit);fit();
+</script>

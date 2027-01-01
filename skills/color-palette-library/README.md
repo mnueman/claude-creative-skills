@@ -13,7 +13,7 @@
 
 ## Install
 
-In Claude Code, this installs all nine skills:
+In Claude Code, this installs all ten skills:
 
 ```
 /plugin marketplace add mnueman/claude-creative-skills

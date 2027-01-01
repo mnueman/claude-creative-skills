@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Departure board</title><style>
+@font-face{font-family:B;src:url(fonts/BigShoulders.ttf);font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{background:#101112;color:#F5F2E8;font:600 24px/1.2 B;min-height:100vh;padding:32px 48px;overflow-x:hidden}
+header{display:flex;justify-content:space-between;align-items:center;font-size:30px;color:#FFC91F}a{color:#101112;background:#FFC91F;padding:14px 26px;text-decoration:none;font-weight:800}
+.r{display:flex;gap:5px;margin-top:14px}.r i{font:800 104px/124px B;width:calc((100% - 75px)/16);height:124px;text-align:center;border-radius:7px;background:linear-gradient(#2b2d2f 0 49.3%,#000 49.3% 50.7%,#222426 50.7%);box-shadow:inset 0 2px #ffffff22;flex:none}.r i.y{color:#FFC91F}
+p{margin-top:22px;font-size:38px}header span{white-space:nowrap}@media(max-width:700px){body{padding:28px 20px}a{font-size:22px;padding:12px 16px}.r i{width:calc((100% - 15px)/4)}}</style><header><span>Marlow Ferries</span><a href="#">Book a crossing</a></header><main id=m></main><p>Twelve minutes across the bay. $6 each way.</p>
+<script>const n=innerWidth<700?4:16;for(const t of ['NEXT BOATS       ','7:20  EAST DOCK  ','7:55  EAST DOCK  ']){const r=document.createElement('div');r.className='r';[...t].slice(0,n).forEach((c,i)=>{const e=document.createElement('i');e.textContent=c;if(i<4&&/\d/.test(t[0]))e.className='y';r.append(e)});m.append(r)}</script>

@@ -11,7 +11,7 @@ Builds a 3MF, slices it with Bambu Studio without a screen, and checks the resul
 
 ## Install
 
-In Claude Code, this installs all nine skills:
+In Claude Code, this installs all ten skills:
 
 ```
 /plugin marketplace add mnueman/claude-creative-skills
