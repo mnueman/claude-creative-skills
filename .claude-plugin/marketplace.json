@@ -4,12 +4,12 @@
     "name": "Moses",
     "url": "https://github.com/mnueman"
   },
-  "description": "Creative skills for Claude: motion graphics, video editing, cinematic 3D films, posters and flyers, font pairings, color palettes, 3D websites and Bambu Lab print files.",
+  "description": "Ten Claude skills for creative work: motion graphics, video editing, 3D films, posters, fonts, colors, 3D websites and Bambu Lab prints.",
   "plugins": [
     {
-      "name": "creative-skills",
+      "name": "mnueman-creative-skills",
       "source": "./",
-      "description": "Creative skills for Claude: motion graphics, video editing, cinematic 3D films, posters and flyers, font pairings, color palettes, 3D websites and Bambu Lab print files.",
+      "description": "Ten Claude skills for creative work: motion graphics, video editing, 3D films, posters, fonts, colors, 3D websites and Bambu Lab prints.",
       "category": "design",
       "tags": [
         "motion-graphics",

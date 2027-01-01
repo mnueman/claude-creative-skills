@@ -2,7 +2,7 @@
 import {createRequire} from 'node:module'; import {execSync, spawn} from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path';
 const limit = Number(process.argv[2] ?? 300) * 1000, wait = ms => new Promise(r => setTimeout(r, ms));
 let pw; for (const r of [process.cwd() + '/node_modules', execSync('npm root -g').toString().trim()]) try { pw ??= createRequire(import.meta.url)(path.join(r, 'playwright')); } catch {}
-if (!pw) throw Error('Playwright is missing. Run: npm i -D playwright && npx playwright install chromium');
+if (!pw) throw Error('Playwright is missing. Run: npm i -D playwright@1.66.1 && npx playwright@1.66.1 install chromium');
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', '9000', '--strictPort', '--host', '127.0.0.1'], {stdio: ['ignore', 'pipe', 'inherit']});
 await new Promise((ok, no) => { server.stdout.on('data', d => /9000/.test(d) && ok()); server.on('close', () => no(Error('vite stopped, is port 9000 busy?'))); });
 const browser = await pw.chromium.launch(), started = Date.now(), errors = [];
