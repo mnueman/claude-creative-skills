@@ -38,7 +38,10 @@ Take these from the request, or choose them and say so. Ask only when guessing w
 
 - **Size:** 1080x1920 for TikTok, Reels and Shorts, 1920x1080 for YouTube and slides, 1080x1080 for feed posts.
 - **Rate:** 30 fps for social and explainers, 60 for fast motion, 24 for characters.
-- **A story, or a person's own work** (a blog, portfolio, channel): show whose it is from the first seconds, not only on the end card. "We" and product-style headlines turn it into an ad, so write in first person and keep one small mark on screen. Let each scene answer the question the last one raised. Count reading time from when the line stops moving.
+- **A new version of a film people liked** starts from the one they liked. Keep it open beside the new one, keep its look and its best shots, and change only what was asked.
+- **A person's own work** (a blog, portfolio, channel): show whose it is in the first seconds with the real thing, such as the site's own header and its posts, and write in first person. "We" and product-style headlines turn it into an ad. Don't act the idea out with props such as notebook pages, doodles or page turns. In a story, let each scene answer the question the last one raised.
+- **One film-quality picture a scene:** liquid metal, cut steel, glass, light on a wet floor. Show an idea as material and force (two liquids crash and become a blade), not as a toy model of it. Small cities, rows of cubes, boxes that flip up and check marks that pop in look cheap however cleanly they render.
+- **Get the look approved at final quality** on 5 to 15 seconds. A yes to a rough version is not a yes to the look, because people assume the final will look better.
 - **Shot list:** one line a scene with its start time, what moves, and the one thing to notice. Between scenes, write what carries over the cut: a shape, color, position or speed.
 - **Explaining something technical** (a post, a finding, a repo): list each claim with its source first. One idea, a hook of eight words or fewer on frame one, twelve words on screen at most, something new every 2 to 3 seconds, secrets replaced.
 - **Need shot ideas, a handmade look** (clay, bricks, cut paper, whiteboard) **or a strict last review?** Read `references/film-ideas.md`.
