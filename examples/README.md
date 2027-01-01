@@ -9,7 +9,7 @@ The code behind the pictures on the front page. Claude wrote all of it with thes
 | [twisted-pot](twisted-pot) | bambu-print-files | `python planter.py twisted-pot.stl` makes the model. Slice it in Bambu Studio for the P1S with 0.20 mm Standard, Bambu PLA Basic and no supports, take `plate_1.gcode` out of the sliced file, then `python layers.py plate_1.gcode frames 1080 1350 24 0 59` |
 | [ferry-directions](ferry-directions) | design-directions | Open `compare.html` from a local server. For the same lettering put `BigShoulders`, `Newsreader`, `Newsreader-Italic`, `AlfaSlabOne-Regular` and `ZillaSlab-SemiBold` from Google Fonts in `fonts/` |
 
-The captioned clip was made with `skills/video-editor/scripts/cut.py`:
+The captioned clip was made with `skills/video-caption-editor/scripts/cut.py`:
 
 ```bash
 python cut.py friday.mp4 out.mp4 --words words.json --frame 1080x1350 --captions TitanOne-Regular.ttf "Titan One"

@@ -1,6 +1,6 @@
 ---
 name: cinematic-3d-film
-description: "Makes short films and ads that look shot with a real camera, in Blender, from code. Use when a video should look filmed: cinematic 3D short film, product ad, launch film, commercial, a realistic room, desk, gadget, laptop or phone with a working screen, close-ups with a blurred background, or day turning to night, even if the user never mentions 3D or Blender. Also use when they send a realistic 3D film and want that look. Uses real lenses, light and scanned materials, plays a real web page on the screen, runs camera, light, typing and sound from one clock, checks the frames and delivers a 4K MP4. For showreels, logo animation, kinetic type and flat motion graphics use animation-studio. For a still picture use graphic-studio. For a scrolling 3D website use award-site-builder."
+description: "Makes short films and ads that look shot with a real camera, in Blender, from code. Use when a video should look filmed: cinematic 3D short film, product ad, launch film, commercial, a realistic room, desk, gadget, laptop or phone with a working screen, close-ups with a blurred background, or day turning to night, even if the user never mentions 3D or Blender. Also use when they send a realistic 3D film and want that look. Uses real lenses, light and scanned materials, plays a real web page on the screen, runs camera, light, typing and sound from one clock, checks the frames and delivers a 4K MP4. For showreels, logo animation, kinetic type and flat motion graphics use motion-graphics-studio. For a still picture use graphic-studio. For a scrolling 3D website use award-site-builder."
 license: MIT
 ---
 
@@ -69,10 +69,10 @@ Time one frame, multiply by the frame count and tell the user before a long rend
 ## 6. Finish
 
 - **Titles:** transparent PNGs at the final size from the browser (`omitBackground: true`), faded in with ffmpeg's `overlay`.
-- **Sound:** recorded, never beeps made from math. `animation-studio` has the kit (`mixer.py`: recorded effects and an orchestra) and the rules. Read `clock.json` in `score.py`, use 60 BPM so a beat is a second, and play one `keyboard-letter-soft` for each key. Claude can't hear it, so measure and say so.
+- **Sound:** recorded, never beeps made from math. `motion-graphics-studio` has the kit (`mixer.py`: recorded effects and an orchestra) and the rules. Read `clock.json` in `score.py`, use 60 BPM so a beat is a second, and play one `keyboard-letter-soft` for each key. Claude can't hear it, so measure and say so.
 
 ```bash
-cp SKILL_DIR/../animation-studio/scripts/{mixer.py,get-sounds.sh} . && pip install numpy scipy && bash get-sounds.sh      # effect names: sounds/sfx-kit/catalogue.md
+cp SKILL_DIR/../motion-graphics-studio/scripts/{mixer.py,get-sounds.sh} . && pip install numpy scipy && bash get-sounds.sh      # effect names: sounds/sfx-kit/catalogue.md
 ```
 
 - **Join:** 16-bit frames to a 10-bit file, and a smaller copy to send:

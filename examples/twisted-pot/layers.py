@@ -1,7 +1,7 @@
 # Draws the real toolpaths from a sliced file, layer by layer, while the nozzle follows along.
 # python layers.py FILE.gcode OUT_DIR WIDTH HEIGHT SAMPLES FIRST LAST      60 frames: 46 printing, 14 finished
 import sys, os, re, math, numpy as np, bpy
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../skills/visual-styles/scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../skills/y2k-visual-styles/scripts'))
 from kit import *
 src, out, W, H, spp, first, last = sys.argv[1], sys.argv[2], *map(int, sys.argv[3:8])
 PRINT, HOLD = 46, 14

@@ -1,10 +1,10 @@
 ---
-name: video-editor
-description: "Edits video you already recorded, from the command line, with no editing app. Use when the user has footage and wants it cut, trimmed or joined, pauses, ums or bad takes removed, captions or subtitles added, a long video, podcast, stream or talk turned into vertical clips for TikTok, Instagram Reels or YouTube Shorts, a talking-head video tidied, 16:9 reframed to 9:16, washed out iPhone HDR color fixed, sound cleaned or leveled, music added, or a video compressed or converted. Also for \"edit this\", \"make a reel out of this\" or \"find the best parts\". Cuts on the spoken words, keeps the face in frame, captions word by word, sets loudness and checks the result. To make a video from nothing, such as a showreel, logo animation or explainer, use animation-studio. For a realistic 3D film use cinematic-3d-film."
+name: video-caption-editor
+description: "Edits video you already recorded, from the command line, with no editing app. Use when the user has footage and wants it cut, trimmed or joined, pauses, ums or bad takes removed, captions or subtitles added, a long video, podcast, stream or talk turned into vertical clips for TikTok, Instagram Reels or YouTube Shorts, a talking-head video tidied, 16:9 reframed to 9:16, washed out iPhone HDR color fixed, sound cleaned or leveled, music added, or a video compressed or converted. Also for \"edit this\", \"make a reel out of this\" or \"find the best parts\". Cuts on the spoken words, keeps the face in frame, captions word by word, sets loudness and checks the result. To make a video from nothing, such as a showreel, logo animation or explainer, use motion-graphics-studio. For a realistic 3D film use cinematic-3d-film."
 license: MIT
 ---
 
-# Video editor
+# Video caption editor
 
 Footage in, finished video out. The edit is choosing what stays. The script does the mechanical part the same way every time. Never touch the original file. Work in a new folder and deliver the MP4, not instructions.
 
@@ -70,7 +70,7 @@ ve/bin/python cut.py talk.mp4 out.mp4 --words words.json --keep 12.4-41.8 --fram
 
 ## 5. Add to it only when it helps
 
-- **A graphic on a spoken word** (name tag, number, list, chart): make it with `animation-studio` as a clip with a transparent background, then lay it on at the word's time in the cut video. Two or three a minute is plenty, never on the face.
+- **A graphic on a spoken word** (name tag, number, list, chart): make it with `motion-graphics-studio` as a clip with a transparent background, then lay it on at the word's time in the cut video. Two or three a minute is plenty, never on the face.
 - **Music** under speech, ducked while someone talks. Use a track the user owns or a CC0 one, never a charting song.
 
 ```bash

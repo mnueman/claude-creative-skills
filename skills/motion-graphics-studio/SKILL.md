@@ -1,10 +1,10 @@
 ---
-name: animation-studio
-description: "Makes finished videos and motion graphics from code, with no video editor. Use when the user wants anything that moves as a video: showreel, promo, launch video, intro, logo animation, kinetic typography, title sequence, explainer, animated chart or math equation, music visual, vertical TikTok, Instagram Reels or YouTube Shorts clip made from nothing, GIF, 3D character animation, walk cycle, or objects that fall and bounce with real physics, even if they name no tool. Also use when they mention Remotion, Motion Canvas, Manim, Blender or Matter.js, or send a video and want that look. Picks the right tool, times it to a beat, adds motion blur and sound, checks the frames and delivers an MP4. To cut or caption footage that was already recorded use video-editor. For a film that should look shot with a real camera use cinematic-3d-film. For a still poster, flyer or thumbnail use graphic-studio. Not for hover states, modals or page transitions inside an app."
+name: motion-graphics-studio
+description: "Makes finished videos and motion graphics from code, with no video editor. Use when the user wants anything that moves as a video: showreel, promo, launch video, intro, logo animation, kinetic typography, title sequence, explainer, animated chart or math equation, music visual, vertical TikTok, Instagram Reels or YouTube Shorts clip made from nothing, GIF, 3D character animation, walk cycle, or objects that fall and bounce with real physics, even if they name no tool. Also use when they mention Remotion, Motion Canvas, Manim, Blender or Matter.js, or send a video and want that look. Picks the right tool, times it to a beat, adds motion blur and sound, checks the frames and delivers an MP4. To cut or caption footage that was already recorded use video-caption-editor. For a film that should look shot with a real camera use cinematic-3d-film. For a still poster, flyer or thumbnail use graphic-studio. Not for hover states, modals or page transitions inside an app."
 license: MIT
 ---
 
-# Animation studio
+# Motion graphics studio
 
 Make finished motion, not a script the user has to run. Pick one tool, build, look at real frames, fix, deliver the file. Work in a new project folder. Files named below live in this skill's `scripts/` and `assets/` folders. Copy them into the project instead of retyping them.
 
@@ -20,7 +20,7 @@ Make finished motion, not a script the user has to run. Pick one tool, build, lo
 | Other 3D scenes, rigged characters, walk cycles, product turntables | **Blender** |
 | Things that fall, stack, bounce, swing or can be dragged, in 2D | **Matter.js** |
 
-If two fit, use the one already in the project. If neither is there, use the reel engine when looks lead and Remotion when clips, captions or data lead. If the job is editing footage someone recorded, use `video-editor` if it is installed. One video can mix tools: render each piece at the same size and frame rate, then join the clips.
+If two fit, use the one already in the project. If neither is there, use the reel engine when looks lead and Remotion when clips, captions or data lead. If the job is editing footage someone recorded, use `video-caption-editor` if it is installed. One video can mix tools: render each piece at the same size and frame rate, then join the clips.
 
 ## 2. Settle the shot first
 

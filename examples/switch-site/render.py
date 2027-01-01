@@ -4,7 +4,7 @@ import sys, os, json, math
 import numpy as np, bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../skills/visual-styles/scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../skills/y2k-visual-styles/scripts'))
 from kit import *
 out, W, H, spp, first, last = sys.argv[1], *map(int, sys.argv[2:7])
 OPEN, PRESS = 72, 10

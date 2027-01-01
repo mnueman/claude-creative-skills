@@ -1,6 +1,6 @@
 ---
 name: graphic-studio
-description: "Designs finished still graphics with real 3D light and materials instead of flat AI-looking shapes. Use when making a poster, flyer, banner, invite, album or podcast cover, YouTube thumbnail, Instagram or social post, ad, event or product graphic, 3D or chrome lettering, Y2K design, logo art, sticker, shirt art or wallpaper, even if the user names no tool or style. Also use when a graphic looks flat, generic, cheap or AI-made, or the user sends an image and wants that look. Starts from one strong idea, renders it in Blender or code, sets the type, then critiques and fixes it before delivery as PNG or print PDF. For anything that moves use animation-studio. Not for websites, slide decks or charts."
+description: "Designs finished still graphics with real 3D light and materials instead of flat AI-looking shapes. Use when making a poster, flyer, banner, invite, album or podcast cover, YouTube thumbnail, Instagram or social post, ad, event or product graphic, 3D or chrome lettering, Y2K design, logo art, sticker, shirt art or wallpaper, even if the user names no tool or style. Also use when a graphic looks flat, generic, cheap or AI-made, or the user sends an image and wants that look. Starts from one strong idea, renders it in Blender or code, sets the type, then critiques and fixes it before delivery as PNG or print PDF. For anything that moves use motion-graphics-studio. Not for websites, slide decks or charts."
 license: MIT
 ---
 
@@ -27,7 +27,7 @@ If the user must choose between directions, show two or three small real renders
 | The idea needs | Make it with |
 |---|---|
 | Metal, glass, plastic, cloth, liquid, balloon letters, real objects | **Blender**, section 3 |
-| Particles, halftone, line fields, glow, glitch, repeated shapes | A canvas or WebGL page screenshotted at 2x size. If the `animation-studio` skill is installed, its reel engine does this |
+| Particles, halftone, line fields, glow, glitch, repeated shapes | A canvas or WebGL page screenshotted at 2x size. If the `motion-graphics-studio` skill is installed, its reel engine does this |
 | A supplied photo of a person or product | Keep the photo real. Cut out, light and grade around it. Don't alter faces or bodies |
 | Mostly words (program, schedule, quote) | HTML and CSS, with the type as the art and one printed texture |
 

@@ -1,7 +1,7 @@
 # A record half out of its sleeve. The poster's words are printed on the sleeve and the label.
 # python record.py sleeve.png label.png OUT.png WIDTH HEIGHT SAMPLES
 import sys, os, math, bpy
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../skills/visual-styles/scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../skills/y2k-visual-styles/scripts'))
 from kit import *
 sleeve_png, label_png, out = map(os.path.abspath, sys.argv[1:4]); W, H, spp = map(int, sys.argv[4:7])
 s = new_scene()

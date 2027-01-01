@@ -1,6 +1,6 @@
 ---
 name: award-site-builder
-description: "Builds showy 3D websites and landing pages: photoreal product renders made in Blender, WebGL and Three.js shaders, scroll-driven animation and smooth 60 fps motion on phones. Use when the user wants an award-winning, cinematic, immersive or interactive website, a 3D product page, a scrollytelling page, a launch site or a portfolio with wow factor, or sends a video of a site and wants that feel. Also use to fix choppy scroll animation, position sticky that stopped working, fake-looking 3D, black or washed-out chrome and glass in Blender, or a WebGL page that is slow on mobile. Not for plain business sites, dashboards or app screens, and not for a video file, which is animation-studio or cinematic-3d-film."
+description: "Builds showy 3D websites and landing pages: photoreal product renders made in Blender, WebGL and Three.js shaders, scroll-driven animation and smooth 60 fps motion on phones. Use when the user wants an award-winning, cinematic, immersive or interactive website, a 3D product page, a scrollytelling page, a launch site or a portfolio with wow factor, or sends a video of a site and wants that feel. Also use to fix choppy scroll animation, position sticky that stopped working, fake-looking 3D, black or washed-out chrome and glass in Blender, or a WebGL page that is slow on mobile. Not for plain business sites, dashboards or app screens, and not for a video file, which is motion-graphics-studio or cinematic-3d-film."
 license: MIT
 ---
 

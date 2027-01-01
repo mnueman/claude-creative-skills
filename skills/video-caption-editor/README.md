@@ -1,4 +1,4 @@
-# Video Editor: cut, caption and reframe footage with Claude
+# Video Caption Editor: cut, caption and reframe footage with Claude
 
 Turns recorded footage into a finished video: pauses out, face in frame, captions word by word, sound at the right level. No editing app, and no upload to an editing service.
 
@@ -21,7 +21,7 @@ In Claude Code, this installs all ten skills:
 Only this one, for Claude Code, Codex, Cursor and others:
 
 ```bash
-npx skills add mnueman/claude-creative-skills --skill video-editor
+npx skills add mnueman/claude-creative-skills --skill video-caption-editor
 ```
 
 For the Claude app, see the [main page](../../README.md#install).
@@ -38,7 +38,7 @@ The skill doesn't send it to a transcription or editing service. Speech is turne
 It finds the face in each piece and crops around it. The crop holds still inside a piece, because a drifting one looks like a mistake.
 
 **What does it need?**
-ffmpeg and Python. It installs OpenCV to find faces and faster-whisper for the words. To make a video from nothing, use [animation-studio](../animation-studio).
+ffmpeg and Python. It installs OpenCV to find faces and faster-whisper for the words. To make a video from nothing, use [motion-graphics-studio](../motion-graphics-studio).
 
 ## Files
 

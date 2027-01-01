@@ -1,4 +1,4 @@
-# Visual Styles: Y2K chrome, acid rave and Frutiger Aero skill for Claude
+# Y2K Visual Styles: Y2K chrome, acid rave and Frutiger Aero skill for Claude
 
 Turns your words into a looping video or poster in a named style. Each style is a tested scene, so you get the look below instead of a guess at it.
 
@@ -24,7 +24,7 @@ In Claude Code, this installs all ten skills:
 Only this one, for Claude Code, Codex, Cursor and others:
 
 ```bash
-npx skills add mnueman/claude-creative-skills --skill visual-styles
+npx skills add mnueman/claude-creative-skills --skill y2k-visual-styles
 ```
 
 For the Claude app, see the [main page](../../README.md#install).
@@ -41,7 +41,7 @@ No. Y2K chrome and Frutiger Aero use Blender, which installs as a Python package
 Yes. One or two short lines work best. Colors sit near the top of each script, and any black and white logo can be inflated the same way as the letters.
 
 **Do the videos have sound?**
-Not from this skill. `animation-studio` can score them.
+Not from this skill. `motion-graphics-studio` can score them.
 
 ## Files
 
