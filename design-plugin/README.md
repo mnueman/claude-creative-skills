@@ -6,7 +6,7 @@ Four skills that help Claude make websites that don't look like every other webs
 
 80 free Google Fonts and 20 tested pairings, matched to what the design is about. A repair shop gets the type of a repair manual, not the same sans as everyone else.
 
-![Font pairings shown on printed objects](images/fonts.png)
+[See six of the pairings on printed objects](https://github.com/mnueman/claude-creative-skills/blob/main/assets/examples/fonts.png)
 
 Try: "What fonts should I use for a hiking club website?"
 
