@@ -1,0 +1,25 @@
+{
+  "name": "mnueman-web-design",
+  "displayName": "Mnueman Web Design",
+  "version": "1.0.0",
+  "description": "Four Claude skills for better-looking websites: pick fonts, pick accessible colors, compare three designs side by side, and build showy 3D pages.",
+  "author": {
+    "name": "Moses",
+    "url": "https://github.com/mnueman"
+  },
+  "homepage": "https://github.com/mnueman/claude-creative-skills/tree/main/design-plugin",
+  "repository": "https://github.com/mnueman/claude-creative-skills",
+  "license": "MIT",
+  "keywords": [
+    "web-design",
+    "landing-page",
+    "google-fonts",
+    "font-pairing",
+    "color-palette",
+    "wcag",
+    "accessibility",
+    "webgl",
+    "threejs",
+    "scroll-animation"
+  ]
+}
