@@ -1,6 +1,6 @@
 ---
 name: award-site-builder
-description: "Builds showy 3D websites and landing pages: photoreal product renders made in Blender, WebGL and Three.js shaders, scroll-driven animation and smooth 60 fps motion on phones. Use when the user wants an award-winning, cinematic, immersive or interactive website, a 3D product page, a scrollytelling page, a launch site or a portfolio with wow factor, or sends a video of a site and wants that feel. Also use to fix choppy scroll animation, position sticky that stopped working, fake-looking 3D, black or washed-out chrome and glass in Blender, or a WebGL page that is slow on mobile. Not for plain business sites, dashboards or app screens."
+description: "Builds showy 3D websites and landing pages: photoreal product renders made in Blender, WebGL and Three.js shaders, scroll-driven animation and smooth 60 fps motion on phones. Use when the user wants an award-winning, cinematic, immersive or interactive website, a 3D product page, a scrollytelling page, a launch site or a portfolio with wow factor, or sends a video of a site and wants that feel. Also use to fix choppy scroll animation, position sticky that stopped working, fake-looking 3D, black or washed-out chrome and glass in Blender, or a WebGL page that is slow on mobile. Not for plain business sites, dashboards or app screens, and not for a video file, which is animation-studio or cinematic-3d-film."
 license: MIT
 ---
 
@@ -15,6 +15,8 @@ The recipe: one idea that belongs to this subject, a hero object that looks phot
 3. Find the idea in the subject's own objects. A coffee roaster has a drum, a crack and smoke. A bank has a vault. Test it by swapping in a competitor's name: if the page still makes sense, look for a better idea.
 4. Choose the one scene people will describe to a friend. Spend most of the effort there and let the rest of the page be calm.
 5. Save this as a short `DESIGN.md` with the palette, fonts and the verbs the page moves with (pours, snaps, drifts).
+
+**Look at current work first.** Open three recent prize-winning sites close to this subject, on a gallery such as Awwwards, Godly or Codrops. For each, note the one idea, the scene people remember, and what it does on a phone. If you can't reach them, say so and go on. Learn from them, never copy one.
 
 **If there is a reference video:** make a 12-frame contact sheet (`ffmpeg -vf "fps=12/LENGTH,scale=300:-1,tile=4x3"`), then crop three or four key moments at full size to see the fine detail. For each effect, work out whether it was rendered ahead or runs live, and whether scroll or time drives it. Then decide what it will carry on this site. Rebuild the technique with a new idea. Never copy the brand, the product or the layout.
 

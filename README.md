@@ -1,6 +1,6 @@
-# Claude creative skills: motion graphics, posters, fonts, colors, 3D websites and 3D printing
+# Claude creative skills: motion graphics, video editing, 3D films, posters, fonts, colors, 3D websites and 3D printing
 
-Six free [Agent Skills](https://agentskills.io) that make Claude finish creative work instead of describing it. Ask for a promo video and you get an MP4 with sound. Ask for a flyer and you get a rendered poster. They work in Claude Code and the Claude app, and the `SKILL.md` format also works in other coding agents that support it, such as Codex and Cursor.
+Nine free [Agent Skills](https://agentskills.io) that make Claude finish creative work instead of describing it. Ask for a promo video and you get an MP4 with sound. Ask for a flyer and you get a rendered poster. They work in Claude Code and the Claude app, and the `SKILL.md` format also works in other coding agents that support it, such as Codex and Cursor.
 
 ![Motion graphics reel made entirely from code by Claude: a dot becomes a background, letters slide in, a liquid chrome drop, a wave of cubes and 70,000 points](assets/motion-graphics-reel.gif)
 
@@ -9,13 +9,18 @@ Six free [Agent Skills](https://agentskills.io) that make Claude finish creative
 | Skill | What it does | Ask for |
 |---|---|---|
 | [animation-studio](skills/animation-studio) | Motion graphics and video from code: showreels, promos, logo animation, explainers, math animation, 3D characters, physics. Uses a built-in engine, Remotion, Motion Canvas, Manim, Blender or Matter.js | "Make a 15 second promo video for my app" |
+| [video-editor](skills/video-editor) | Edits footage you recorded: cuts pauses, makes vertical clips, adds captions, fixes iPhone HDR color, levels the sound | "Cut the pauses and add captions" |
+| [cinematic-3d-film](skills/cinematic-3d-film) | Short films and ads that look shot with a real camera, in Blender, with a working screen in the scene | "Make an ad with my app on a laptop at night" |
 | [graphic-studio](skills/graphic-studio) | Posters, flyers, covers, YouTube thumbnails and 3D chrome lettering with real light and materials from Blender | "Design a Y2K flyer for Friday's party" |
 | [font-pairing-library](skills/font-pairing-library) | 80 open-license Google Fonts and 20 pairings, chosen by subject, with measured size, width and number alignment | "What fonts fit a coffee shop menu?" |
 | [color-palette-library](skills/color-palette-library) | 50 color palettes that pass WCAG AA contrast, with named roles, CSS variables, JSON and a contrast checker | "Pick colors for a fintech dashboard in dark mode" |
+| [design-directions](skills/design-directions) | Three different designs side by side on one page, so you can pick before anything is built | "Show me three directions for my site" |
 | [award-site-builder](skills/award-site-builder) | Showy 3D websites: photoreal Blender renders, WebGL, scroll animation and 60 fps on phones | "Build a cinematic landing page for this watch" |
 | [bambu-print-files](skills/bambu-print-files) | Slices and checks 3D print files for Bambu Lab printers with the Bambu Studio command line | "Turn this STL into a file my P1S can print" |
 
 Claude chooses a skill by reading its description, so you usually don't have to name one. If it misses, say "use graphic-studio".
+
+**Which one for video?** If you already have footage, `video-editor`. If the video starts from nothing, `animation-studio`. If it should look filmed, `cinematic-3d-film`.
 
 ## Install
 
@@ -48,7 +53,10 @@ npx skills add mnueman/claude-creative-skills --skill graphic-studio
 ## Questions
 
 **Can Claude make videos?**
-Yes. With `animation-studio`, Claude writes a program that draws every frame, renders it, adds a soundtrack and saves an MP4. It doesn't use a video generator. On 4 processor cores with no graphics card, a 1080p reel takes about 15 to 20 seconds of work per second of video.
+Yes. With `animation-studio`, Claude writes a program that draws every frame, renders it, adds a soundtrack and saves an MP4. It doesn't use a video generator. On 4 processor cores with no graphics card, a 4K frame takes about 1 to 2 seconds of work.
+
+**Can Claude edit my own video?**
+Yes, with `video-editor`. It cuts on the spoken words, keeps the face in frame, adds captions and sets the loudness, without an editing app.
 
 **How do I stop Claude's designs from looking AI-made?**
 Give it a decision to make before it draws. `graphic-studio` makes Claude choose one idea, one material and one light, render it with real reflections, and then criticize and fix its own picture. `font-pairing-library` stops the habit of using the same few fonts for everything.
@@ -70,6 +78,9 @@ Use `bambu-print-files`. It makes a sliced `.gcode.3mf`, because the printer and
 | Part | How it was checked |
 |---|---|
 | Reel engine, video capture, beat and flash checker | Rendered to MP4 on Linux with no graphics card, frames checked by eye |
+| Video editor | `cut.py` run on speech, silent and sideways HDR phone-style clips, frames and loudness checked. The speech to text step, `words.py`, was not run |
+| Cinematic film scripts | Used for a five-shot 3D desk film, rough version checked. The screen capture script was run again after its last change |
+| Design compare page | Opened at desktop and phone width with no errors |
 | Motion Canvas starter and render script | Rendered to MP4 with version 3.17.2 |
 | Chrome lettering | Rendered with Blender 5.3.1, portrait and landscape |
 | Color palettes | All 50 pass the included contrast script |
