@@ -82,7 +82,7 @@ ve/bin/python cut.py talk.mp4 out.mp4 --words words.json --keep 12.4-41.8 --fram
 ffmpeg -i out.mp4 -itsoffset 3.0 -i card.mov -filter_complex "[0:v][1:v]overlay=(W-w)/2:H*0.1:eof_action=pass[v]" -map "[v]" -map 0:a? -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a copy -movflags +faststart card.mp4
 ```
 
-Music, narration and sound effects go on last, in one pass, with `finish.py` (`pip install librosa`):
+Music, narration and sound effects go on last, in one pass, with `finish.py` (`pip install librosa==1.1.0`):
 
 ```bash
 ve/bin/python finish.py cut.mp4 final.mp4 --music song.wav --drop 10 --voice voice.json --sounds marks.json
