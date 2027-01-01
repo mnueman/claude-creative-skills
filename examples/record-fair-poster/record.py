@@ -47,6 +47,6 @@ slv.location = (.02, -.95, 0); slv.rotation_euler = (0, 0, math.radians(6))
 # one window from the upper left, striped so the vinyl has something to reflect
 sky([(0, (.5, .45, .42)), (.35, (1, .95, .88)), (.46, (.05, .04, .04)), (.56, (.05, .04, .04)), (.66, (1, .97, .92)), (1, (.55, .6, .7))], dim=.2, bright=1.1, wobble=.2)
 light((-3.4, 5.4, 4.6), (1.4, 2.2), 430, (1, .94, .85)); light((3.2, 5.6, 5.5), (.7, 2.6), 230, (1, .9, .8)); light((4.4, 2.2, 3.0), (.5, 2.4), 120, (.8, .9, 1)); light((0, -5, 5), (5, 2), 95, (1, .95, .9))
-camera((0, -1.1, 11.2), (.02, .02, 0), 75)
+camera((0, -1.1, 11.2), (.02, -.03, 0), 72)
 s.view_settings.exposure = .15
 render(out, W, H, spp, 0, None, 1, lambda q: None, look='None', bounces=6, view='Khronos PBR Neutral')

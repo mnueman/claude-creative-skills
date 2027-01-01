@@ -4,18 +4,14 @@
     "name": "Moses",
     "url": "https://github.com/mnueman"
   },
-  "description": "Creative skills for Claude: Y2K chrome, acid rave and Frutiger Aero loops and posters, plus motion graphics, flyers, font pairings, color palettes, 3D websites and Bambu Lab print files.",
+  "description": "Creative skills for Claude: motion graphics and video, posters and flyers, font pairings, color palettes, 3D websites, named looks such as Y2K chrome, and Bambu Lab print files.",
   "plugins": [
     {
       "name": "creative-skills",
       "source": "./",
-      "description": "Creative skills for Claude: Y2K chrome, acid rave and Frutiger Aero loops and posters, plus motion graphics, flyers, font pairings, color palettes, 3D websites and Bambu Lab print files.",
+      "description": "Creative skills for Claude: motion graphics and video, posters and flyers, font pairings, color palettes, 3D websites, named looks such as Y2K chrome, and Bambu Lab print files.",
       "category": "design",
       "tags": [
-        "y2k",
-        "chrome",
-        "acid-graphics",
-        "frutiger-aero",
         "motion-graphics",
         "video",
         "animation",
@@ -32,6 +28,8 @@
         "blender",
         "remotion",
         "manim",
+        "y2k",
+        "frutiger-aero",
         "3d-printing",
         "bambu-studio"
       ]

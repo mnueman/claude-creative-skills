@@ -1,14 +1,63 @@
-# Claude creative skills: Y2K chrome, acid rave and Frutiger Aero, made with code
+# Claude creative skills: motion graphics, posters, fonts, colors, 3D websites and 3D printing
 
-Give Claude a few words and a style. Get back a looping video or a poster. Every frame is rendered with code: no video generator, no After Effects.
+Seven free [Agent Skills](https://agentskills.io) that make Claude finish creative work instead of describing it. Ask for a promo video and you get an MP4 with sound. Ask for a flyer and you get a rendered poster. They work in Claude Code and the Claude app, and the `SKILL.md` format also works in other coding agents that support it, such as Codex and Cursor.
 
-| Y2K chrome | Acid rave | Frutiger Aero |
+<p align="center"><a href="skills/animation-studio"><img src="assets/motion-graphics-reel.gif" width="100%" alt="Motion graphics reel made entirely from code by Claude: a dot becomes a background, letters slide in, a liquid chrome drop, a wave of cubes and 70,000 points"></a></p>
+
+<p align="center"><b><a href="skills/animation-studio">animation-studio</a></b>: "Make a 15 second promo video for my app"</p>
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="skills/graphic-studio"><img src="assets/examples/record-fair.jpg" width="100%" alt="Poster for a record fair: a black vinyl record half out of its cream sleeve on a red background, with the event details printed on the sleeve. Rendered in Blender by Claude"></a><br>
+<b><a href="skills/graphic-studio">graphic-studio</a></b><br>
+"Design a poster for a Sunday record fair"
+</td>
+<td width="33%" valign="top">
+<a href="skills/award-site-builder"><img src="assets/examples/switch-site.gif" width="100%" alt="Scrolling website where a red keyboard key comes apart into keycap, stem, housing, spring, contact and base, each with a label"></a><br>
+<b><a href="skills/award-site-builder">award-site-builder</a></b><br>
+"Build a scrolling page that takes a keyboard switch apart"
+</td>
+<td width="33%" valign="top">
+<a href="skills/bambu-print-files"><img src="assets/examples/twisted-pot.gif" width="100%" alt="A teal twisted plant pot being printed layer by layer, drawn from the real toolpaths in the sliced file"></a><br>
+<b><a href="skills/bambu-print-files">bambu-print-files</a></b><br>
+"Make a twisted plant pot my P1S can print without supports"
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="skills/visual-styles"><img src="assets/styles/y2k-chrome.gif" width="100%" alt="Looping video of inflated chrome letters reading Dial Up on quilted cobalt vinyl"></a><br>
+<b><a href="skills/visual-styles">visual-styles</a></b><br>
+"Make a Y2K chrome loop that says DIAL UP"
+</td>
+<td width="33%" valign="top">
+<a href="skills/font-pairing-library"><img src="assets/examples/fonts.png" width="100%" alt="Six font pairings set as a trail sign, arcade screen, taco stand, perfume box, fight poster and county fair sign"></a><br>
+<b><a href="skills/font-pairing-library">font-pairing-library</a></b><br>
+"What fonts fit a taco stand?"
+</td>
+<td width="33%" valign="top">
+<a href="skills/color-palette-library"><img src="assets/examples/colors.png" width="100%" alt="Twenty of the fifty color palettes, each shown as a background with its two main colors"></a><br>
+<b><a href="skills/color-palette-library">color-palette-library</a></b><br>
+"Pick colors for a music app in dark mode"
+</td>
+</tr>
+</table>
+
+Claude made every picture here with these skills. The code for the poster, the website and the pot is in [`examples/`](examples).
+
+## The skills
+
+| Skill | What it does | Ask for |
 |---|---|---|
-| ![Looping video of inflated chrome letters reading Dial Up on quilted cobalt vinyl, rendered in Blender by a Claude skill](assets/styles/y2k-chrome.gif) | ![Looping video of melting liquid metal letters reading No Sleep over acid green op-art rings, made in code by a Claude skill](assets/styles/acid-rave.gif) | ![Looping video of glossy gel letters reading Fresh Air on a grass hill with soap bubbles, rendered in Blender by a Claude skill](assets/styles/frutiger-aero.gif) |
-| `Make a Y2K chrome loop that says DIAL UP` | `Make an acid rave loop that says NO SLEEP` | `Make a Frutiger Aero loop that says FRESH AIR` |
-| [Poster](assets/styles/y2k-chrome.jpg) · [Source](skills/visual-styles/scripts/y2k_chrome.py) | [Poster](assets/styles/acid-rave.jpg) · [Source](skills/visual-styles/scripts/acid_rave.html) | [Poster](assets/styles/frutiger-aero.jpg) · [Source](skills/visual-styles/scripts/frutiger_aero.py) |
+| [animation-studio](skills/animation-studio) | Motion graphics and video from code: showreels, promos, logo animation, explainers, math animation, 3D characters, physics. Uses a built-in engine, Remotion, Motion Canvas, Manim, Blender or Matter.js | "Make a 15 second promo video for my app" |
+| [graphic-studio](skills/graphic-studio) | Posters, flyers, covers, YouTube thumbnails and 3D chrome lettering with real light and materials from Blender | "Design a Y2K flyer for Friday's party" |
+| [visual-styles](skills/visual-styles) | Looping videos and posters of your words in a named style: Y2K chrome, acid rave, Frutiger Aero | "Make a Y2K chrome loop that says DIAL UP" |
+| [font-pairing-library](skills/font-pairing-library) | 80 open-license Google Fonts and 20 pairings, chosen by subject, with measured size, width and number alignment | "What fonts fit a coffee shop menu?" |
+| [color-palette-library](skills/color-palette-library) | 50 color palettes that pass WCAG AA contrast, with named roles, CSS variables, JSON and a contrast checker | "Pick colors for a fintech dashboard in dark mode" |
+| [award-site-builder](skills/award-site-builder) | Showy 3D websites: photoreal Blender renders, WebGL, scroll animation and 60 fps on phones | "Build a cinematic landing page for this watch" |
+| [bambu-print-files](skills/bambu-print-files) | Slices and checks 3D print files for Bambu Lab printers with the Bambu Studio command line | "Turn this STL into a file my P1S can print" |
 
-Copy a prompt and swap in your own words. Want another style? [Ask for it](https://github.com/mnueman/claude-creative-skills/issues).
+Claude chooses a skill by reading its description, so you usually don't have to name one. If it misses, say "use graphic-studio".
 
 ## Install
 
@@ -23,49 +72,37 @@ Copy a prompt and swap in your own words. Want another style? [Ask for it](https
 
 ```bash
 npx skills add mnueman/claude-creative-skills
-npx skills add mnueman/claude-creative-skills --skill visual-styles
+npx skills add mnueman/claude-creative-skills --skill graphic-studio
 ```
 
 **Claude app and claude.ai:** download this repository, zip one folder from `skills/`, then open [claude.ai/plugins](https://claude.ai/plugins), press **Add**, choose **Upload plugin** and pick the ZIP. Turn on code execution in settings first. Repeat for each skill you want.
 
 **By hand:** copy any folder from `skills/` into `~/.claude/skills/`.
 
-## All seven skills
+## More of what it makes
 
-The styles above are one skill. Six more cover the rest of the job, from longer videos to 3D prints.
-
-| Skill | What it does | Ask for |
+| Acid rave loop from `visual-styles` | Frutiger Aero loop from `visual-styles` | Chrome poster from `graphic-studio` |
 |---|---|---|
-| [visual-styles](skills/visual-styles) | Looping videos and posters of your words in a named style: Y2K chrome, acid rave, Frutiger Aero | "Make a Y2K chrome loop that says DIAL UP" |
-| [animation-studio](skills/animation-studio) | Motion graphics and video from code: showreels, promos, logo animation, explainers, math animation, 3D characters, physics. Uses a built-in engine, Remotion, Motion Canvas, Manim, Blender or Matter.js | "Make a 15 second promo video for my app" |
-| [graphic-studio](skills/graphic-studio) | Posters, flyers, covers, YouTube thumbnails and 3D chrome lettering with real light and materials from Blender | "Design a Y2K flyer for Friday's party" |
-| [font-pairing-library](skills/font-pairing-library) | 80 open-license Google Fonts and 20 pairings, chosen by subject, with measured size, width and number alignment | "What fonts fit a coffee shop menu?" |
-| [color-palette-library](skills/color-palette-library) | 50 color palettes that pass WCAG AA contrast, with named roles, CSS variables, JSON and a contrast checker | "Pick colors for a fintech dashboard in dark mode" |
-| [award-site-builder](skills/award-site-builder) | Showy 3D websites: photoreal Blender renders, WebGL, scroll animation and 60 fps on phones | "Build a cinematic landing page for this watch" |
-| [bambu-print-files](skills/bambu-print-files) | Slices and checks 3D print files for Bambu Lab printers with the Bambu Studio command line | "Turn this STL into a file my P1S can print" |
+| ![Looping video of melting liquid metal letters reading No Sleep over acid green op-art rings](assets/styles/acid-rave.gif) | ![Looping video of glossy gel letters reading Fresh Air on a grass hill with soap bubbles](assets/styles/frutiger-aero.gif) | ![Poster with inflated 3D chrome letters reading After Hours over red satin, rendered in Blender by Claude](assets/chrome-poster.jpg) |
 
-Claude chooses a skill by reading its description, so you usually don't have to name one. If it misses, say "use graphic-studio".
+**All 20 font pairings**
 
-## More of what they make
+![Twenty Google Fonts pairings, each set as a real object: repair manual, till receipt, trail sign, concert program and more](assets/font-pairings.png)
 
-![Motion graphics reel made entirely from code by Claude: a dot becomes a background, letters slide in, a liquid chrome drop, a wave of cubes and 70,000 points](assets/motion-graphics-reel.gif)
-
-| Chrome lettering from `graphic-studio` | Font pairings from `font-pairing-library` |
-|---|---|
-| ![Poster with inflated 3D chrome letters reading After Hours over red satin, rendered in Blender by Claude](assets/chrome-poster.jpg) | ![Twenty Google Fonts pairings, each set as a real object: repair manual, till receipt, trail sign, concert program and more](assets/font-pairings.png) |
+**All 50 color palettes**
 
 ![All 50 accessible color palettes from color-palette-library, each shown with its background, text and two button colors](assets/color-palettes.png)
 
 ## Questions
-
-**How do I make Y2K or Frutiger Aero graphics with Claude?**
-Install `visual-styles`, then name the style and your words. One or two short lines work best. The Y2K chrome and Frutiger Aero loops are rendered in Blender: 2 to 4 minutes on an NVIDIA RTX 3070, 4 to 7 minutes on an Apple M4, and roughly 15 to 45 minutes at a smaller size with no graphics card. A poster takes seconds on a graphics card and a few minutes without one. The acid rave loop takes about a minute.
 
 **Can Claude make videos?**
 Yes. With `animation-studio`, Claude writes a program that draws every frame, renders it, adds a soundtrack and saves an MP4. It doesn't use a video generator. On 4 processor cores with no graphics card, a 1080p reel takes about 15 to 20 seconds of work per second of video.
 
 **How do I stop Claude's designs from looking AI-made?**
 Give it a decision to make before it draws. `graphic-studio` makes Claude choose one idea, one material and one light, render it with real reflections, and then criticize and fix its own picture. `font-pairing-library` stops the habit of using the same few fonts for everything.
+
+**How do I make Y2K or Frutiger Aero graphics with Claude?**
+Install `visual-styles`, then name the style and your words. One or two short lines work best. The Y2K chrome and Frutiger Aero loops are rendered in Blender: 2 to 4 minutes on an NVIDIA RTX 3070, 4 to 7 minutes on an Apple M4, and roughly 15 to 45 minutes at a smaller size with no graphics card. A poster takes seconds on a graphics card and a few minutes without one. The acid rave loop takes about a minute.
 
 **Do I need Blender or a graphics card?**
 No. When a job needs Blender, the skill installs it as a Python package and renders on the processor. A graphics card makes it faster.
@@ -83,6 +120,9 @@ Use `bambu-print-files`. It makes a sliced `.gcode.3mf`, because the printer and
 
 | Part | How it was checked |
 |---|---|
+| Record fair poster | Rendered with Blender 5.3.1 and checked at full size |
+| Keyboard switch website | Every scene opened in Chromium at desktop, tablet and phone size. Speed on a real phone not measured |
+| Twisted plant pot | Model checked as watertight, then sliced for a P1S in Bambu Studio 2.9.2 with no errors: 460 layers, 87 g, about 2.5 hours, no supports. The picture is drawn from the sliced file. Not printed on a real printer yet |
 | Three styles | Stills and full 4 second loops rendered, then a still of each with different words |
 | Reel engine, video capture, beat and flash checker | Rendered to MP4 on Linux with no graphics card, frames checked by eye |
 | Motion Canvas starter and render script | Rendered to MP4 with version 3.17.2 |
