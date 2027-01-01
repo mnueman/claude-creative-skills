@@ -44,7 +44,15 @@ v/bin/python y2k_chrome.py RubikMonoOne-Regular.ttf "DIAL|UP" frames 640 800 8 0
 ffmpeg -framerate 24 -i frames/%04d.png -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart loop.mp4
 ```
 
-Time one frame first, multiply by 96 and tell the user. On 4 processor cores with no graphics card a 640x800 frame takes roughly 10 to 30 seconds, so run loops in the background. If a run stops, start again from the first missing frame.
+Time one frame first (the second one, since the first includes setup), multiply by 96 and tell the user. Measured seconds a frame:
+
+| Machine | Size, samples | Y2K chrome | Frutiger Aero |
+|---|---|---|---|
+| NVIDIA RTX 3070 | 1080x1350, 16 | 2.0 | 1.1 |
+| Apple M4, 10 graphics cores | 1080x1350, 16 | 4.2 | 2.6 |
+| 4 processor cores, no graphics card | 1080x1350, 16 | 66 | 37 |
+
+Use 1080x1350 and 16 samples with a graphics card. Without one, use 640x800 and 8 samples (roughly 10 to 30 seconds a frame) and run the loop in the background. If a run stops, start again from the first missing frame.
 
 **Acid rave.** Change `LINES` and the colors at the top of `acid_rave.html`. Needs Node, Playwright and ffmpeg.
 

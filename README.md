@@ -59,7 +59,7 @@ Claude chooses a skill by reading its description, so you usually don't have to 
 ## Questions
 
 **How do I make Y2K or Frutiger Aero graphics with Claude?**
-Install `visual-styles`, then name the style and your words. One or two short lines work best. The Y2K chrome and Frutiger Aero loops are rendered in Blender, which takes roughly 15 to 45 minutes on 4 processor cores with no graphics card. A poster takes a few minutes. The acid rave loop takes about a minute.
+Install `visual-styles`, then name the style and your words. One or two short lines work best. The Y2K chrome and Frutiger Aero loops are rendered in Blender: 2 to 4 minutes on an NVIDIA RTX 3070, 4 to 7 minutes on an Apple M4, and roughly 15 to 45 minutes at a smaller size with no graphics card. A poster takes seconds on a graphics card and a few minutes without one. The acid rave loop takes about a minute.
 
 **Can Claude make videos?**
 Yes. With `animation-studio`, Claude writes a program that draws every frame, renders it, adds a soundtrack and saves an MP4. It doesn't use a video generator. On 4 processor cores with no graphics card, a 1080p reel takes about 15 to 20 seconds of work per second of video.
