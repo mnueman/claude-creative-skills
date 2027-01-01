@@ -13,6 +13,7 @@ The code for this page is in [`examples/repair-board`](../../examples/repair-boa
 - "This app feels dead. What's missing?"
 - "Make my drawer move like the one in this screen recording"
 - "Review the animations in this project"
+- "Let people swipe this sheet away" or "Make delete a hold, not a click"
 
 ## Install
 

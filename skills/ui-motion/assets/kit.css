@@ -37,9 +37,19 @@
 .row { transition: opacity var(--base) var(--out), translate var(--base) var(--out); transition-delay: calc(min(var(--i), 6) * 35ms); }
 @starting-style { .row { opacity: 0; translate: 0 8px; } }
 
-/* hold to confirm: fills slowly while held, empties fast when let go */
-.hold { position: relative; } .hold::after { content: ""; position: absolute; inset: 0; background: rgb(200 0 0 / .25); clip-path: inset(0 100% 0 0); transition: clip-path 160ms var(--out); }
-.hold:active::after { clip-path: inset(0); transition: clip-path 1.2s linear; }
+/* hold to confirm: fills slowly while held, empties fast when let go. hold() in gestures.js sets data-holding */
+.hold { position: relative; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; } .hold::after { content: ""; position: absolute; inset: 0; background: rgb(200 0 0 / .25); clip-path: inset(0 100% 0 0); transition: clip-path 160ms var(--out); }
+.hold[data-holding]::after { clip-path: inset(0); transition: clip-path var(--hold, 1.2s) linear; }
+
+/* a panel that stays in the page when closed: without visibility it still takes clicks and the Tab key */
+.panel { opacity: 0; scale: .97; visibility: hidden; transition: opacity var(--base) var(--out), scale var(--base) var(--out), visibility var(--base); }
+.panel.on { opacity: 1; scale: 1; visibility: visible; }
+
+/* something you can swipe: the page scrolls sideways only, the finger has the rest */
+.grab { touch-action: pan-x; }
+
+/* before and after: the handle moves --x, and there is no transition, so it sticks to the hand */
+.compare { display: grid; } .compare > * { grid-area: 1 / 1; } .compare > :last-child { clip-path: inset(0 0 0 var(--x, 50%)); }
 
 /* label swap inside a button that waits: same box, so nothing jumps */
 .swap { display: inline-grid; } .swap > * { grid-area: 1 / 1; opacity: 0; filter: blur(2px); transition: opacity var(--base), filter var(--base); }
@@ -47,7 +57,7 @@
 
 /* reduced motion: keep the fade that explains, drop the travel */
 @media (prefers-reduced-motion: reduce) {
-  .btn:active, .menu, .dialog { scale: 1; }
+  .btn:active, .menu, .dialog, .panel { scale: 1; }
   .sheet { translate: 0 0; opacity: 0; transition: opacity var(--fast), visibility var(--fast); } .sheet.on { opacity: 1; }
   .row { translate: none; transition-delay: 0ms; } .fold { transition: none; }
   @starting-style { .menu:popover-open, .dialog[open] { scale: 1; opacity: 0; } .row { translate: none; opacity: 0; } }
