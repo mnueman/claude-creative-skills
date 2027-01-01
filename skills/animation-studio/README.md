@@ -14,7 +14,7 @@ Turns a request into a finished MP4, made from code. No After Effects, no video 
 
 ## Install
 
-In Claude Code, this installs all seven skills:
+In Claude Code, this installs all ten skills:
 
 ```
 /plugin marketplace add mnueman/claude-creative-skills
@@ -38,13 +38,16 @@ A built-in engine for showreels and type, plus Remotion, Motion Canvas, Manim, B
 Yes. It scores the picture from free recordings: a real orchestra, drums and studio sound effects, each placed on the same beat grid as the picture. It can also follow the tempo of a track you supply. The skill lists free sound effect, music, HDRI, texture and 3D model libraries with their licenses.
 
 **How long does a render take?**
-For the built-in engine, about 15 to 20 seconds of work per second of 1080p video on 4 cores.
+For the built-in engine, 1 to 2 seconds of work for each 4K frame on 4 cores with no graphics card, and less at 1080p. A stopped render carries on where it left off.
 
 **How does it check its own work?**
 It opens a contact sheet, looks at the frames around every cut, and runs a script that finds blank frames, frozen stretches and unsafe flashing.
 
+**Can it edit a video I recorded?**
+That is [video-editor](../video-editor). For 3D that looks filmed, see [cinematic-3d-film](../cinematic-3d-film).
+
 ## Files
 
-Instructions: [SKILL.md](SKILL.md). Included: `scripts/engine.js` (motion blur, glow, grain, type, points, shaders), `scripts/capture.mjs` (any web page to MP4), `scripts/mixer.py` and `scripts/get-sounds.sh` (soundtrack from recorded sounds), `scripts/sound.mjs` (quick drum bed), `scripts/check.mjs`, `scripts/render_motion_canvas.mjs`, `assets/reel.html`, `assets/score.py`, `assets/motion-canvas/`.
+Instructions: [SKILL.md](SKILL.md). Included: `scripts/engine.js` (sharp type, motion blur, smooth gradients, points, shaders), `scripts/capture.mjs` (any web page to 10-bit video or a still), `scripts/mixer.py` and `scripts/get-sounds.sh` (soundtrack from recorded sounds), `scripts/sound.mjs` (quick drum bed), `scripts/check.mjs`, `scripts/render_motion_canvas.mjs`, `assets/reel.html`, `assets/score.py`, `assets/motion-canvas/`.
 
 License: MIT. Part of [Claude creative skills](../../README.md).

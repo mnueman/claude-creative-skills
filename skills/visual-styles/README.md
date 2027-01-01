@@ -14,7 +14,7 @@ Turns your words into a looping video or poster in a named style. Each style is 
 
 ## Install
 
-In Claude Code, this installs all seven skills:
+In Claude Code, this installs all ten skills:
 
 ```
 /plugin marketplace add mnueman/claude-creative-skills

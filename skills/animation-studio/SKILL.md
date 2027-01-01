@@ -1,6 +1,6 @@
 ---
 name: animation-studio
-description: "Makes finished videos and motion graphics from code, with no video editor. Use when the user wants anything that moves as a video: showreel, promo, launch video, intro, logo animation, kinetic typography, title sequence, explainer, animated chart or math equation, music visual, captioned or vertical TikTok, Instagram Reels or YouTube Shorts clip, GIF, 3D character animation, walk cycle, or objects that fall and bounce with real physics, even if they name no tool. Also use when they mention Remotion, Motion Canvas, Manim, Blender or Matter.js, or send a video and want that look. Picks the right tool, times it to a beat, adds motion blur and sound, checks the frames and delivers an MP4. For a still poster, flyer or thumbnail use graphic-studio. Not for hover states, modals or page transitions inside an app."
+description: "Makes finished videos and motion graphics from code, with no video editor. Use when the user wants anything that moves as a video: showreel, promo, launch video, intro, logo animation, kinetic typography, title sequence, explainer, animated chart or math equation, music visual, vertical TikTok, Instagram Reels or YouTube Shorts clip made from nothing, GIF, 3D character animation, walk cycle, or objects that fall and bounce with real physics, even if they name no tool. Also use when they mention Remotion, Motion Canvas, Manim, Blender or Matter.js, or send a video and want that look. Picks the right tool, times it to a beat, adds motion blur and sound, checks the frames and delivers an MP4. To cut or caption footage that was already recorded use video-editor. For a film that should look shot with a real camera use cinematic-3d-film. For a still poster, flyer or thumbnail use graphic-studio. Not for hover states, modals or page transitions inside an app."
 license: MIT
 ---
 
@@ -13,13 +13,14 @@ Make finished motion, not a script the user has to run. Pick one tool, build, lo
 | The request | Tool |
 |---|---|
 | Showreel, launch film, logo sting, kinetic type, title sequence, music visual: anything where the look is the point | **Reel engine** (built in, section 4) |
-| Social clip with footage, captions, data, or many versions of one video | **Remotion** |
+| Promo or social clip with data, graphics over a clip, or many versions of one video | **Remotion** |
 | How something works, with diagrams, arrows, code and step by step reveals | **Motion Canvas** |
 | Equations, graphs, geometry, proofs, vectors, probability | **Manim** |
-| 3D scenes, rigged characters, walk cycles, product turntables | **Blender** |
+| A film or ad that should look shot with a real camera | The `cinematic-3d-film` skill, if installed |
+| Other 3D scenes, rigged characters, walk cycles, product turntables | **Blender** |
 | Things that fall, stack, bounce, swing or can be dragged, in 2D | **Matter.js** |
 
-If two fit, use the one already in the project. If neither is there, use the reel engine when looks lead and Remotion when footage, captions or data lead. One video can mix tools: render each piece at the same size and frame rate, then join the clips.
+If two fit, use the one already in the project. If neither is there, use the reel engine when looks lead and Remotion when clips, captions or data lead. If the job is editing footage someone recorded, use `video-editor` if it is installed. One video can mix tools: render each piece at the same size and frame rate, then join the clips.
 
 ## 2. Settle the shot first
 
@@ -57,31 +58,46 @@ Use this for every promo, intro, reel or social piece, in any tool. It is the di
 
 1. **Beat grid.** Pick a tempo first (120 to 130 BPM for energy, 80 to 100 for calm) and count every start, cut and hit in beats, not seconds. At 128 BPM one beat is about 14 frames at 30 fps. A scene is 2 to 4 beats.
 2. **Handovers, not cuts.** The last thing in one scene is the first thing in the next. A dot grows until it is the background. The camera dives into one tile of a grid and that tile is the next hero. Squares close like a shutter. A solid bursts into points that spell the next line. Plan these before the scenes. Save hard cuts for one short montage.
-3. **Real motion blur.** Average several moments inside each frame with the shutter half open: 8 samples normally, 12 to 14 for fast zooms, 2 for slow heavy shaders. Missing blur is the loudest sign of a code-made video.
+3. **Real motion blur, only while something moves.** Average several moments inside each frame with the shutter a quarter open, close enough together that nothing travels more than 1.5 pixels between two. Too few shows as stacked ghost copies of the letters. Type that stands still gets one sample and stays sharp. The engine works this out for each frame.
 4. **Pace changes.** Slow open, build, a run of 3 to 5 quick shots (half a beat for a picture or one word, a beat and a half for a line to read), a near-empty beat, the biggest hit, then hold the end card for at least 4 beats.
 5. **Never cut to an empty frame.** Start entrances a quarter beat early so something is already moving on the cut.
 6. **Scale.** The main word fills 75 to 90 percent of the width. Everything else is small. Middle sizes look like slides.
-7. **Light and surface.** Give each scene at least two of these: gradient ground, contact shadow, reflection, glow, grain, slight edge darkening. For a brand, draw the real logo from its own SVG paths, and correct rendered 3D frames back to the exact brand colors, because metal and glow shift them.
+7. **Light and surface.** Give each scene at least two of these: gradient ground, contact shadow, reflection, a soft light behind one thing. Light goes on objects, never over the whole picture. For a brand, draw the real logo from its own SVG paths, and correct rendered 3D frames back to the exact brand colors, because metal and glow shift them.
 8. **One motif** opens the piece, connects scenes and closes it.
 9. **Small labels must be true.** "70,000 points" only if there are 70,000 points. No made-up timecodes, coordinates or version numbers. At least 24 px at 1080 high, or about 50 px if people need to read them.
 10. **Flashing.** No more than 3 full-screen light and dark swaps a second, for viewers with photosensitive epilepsy.
+
+### Clean picture
+
+Most reels that look washed out, blown out or blurry, even in 4K, have one of these faults:
+
+- **Glow over type.** Full-screen bloom softens every edge and lifts the blacks, so it is off. Put a glow behind a shape with `halo()`.
+- **Color split at the edges, dark corners, grain.** They read as a bad export, and grain turns to mush once compressed. The engine adds noise of one brightness step, too fine to see, which hides banding.
+- **Dark gradients in 8 bits.** They need more than that from start to finish: `ground()`, 10-bit capture, 10-bit delivery.
+- **Pictures shown larger than they were rendered.** A 1920 wide 3D frame stretched to 4K looks soft. Check every source's size before the long render.
+- **Blown-out metal.** In 3D frames, measure how much of the object is pure white. More than a thin highlight means a light or white card fills a whole face, so dim it. Lights fade in and out, never switch on in one frame.
+- **Rough 3D at full size.** View one frame at actual pixels first. Shapes made from a pixel mask have stair-stepped edges, and a small reflection photo shows its own pixels in a mirror, so use one at least 4096 wide.
+- **The wrong color tag.** A page's colors are sRGB. Tag the video that way (`color_trc=iec61966-2-1`), or Apple players show the darks lighter.
 
 ## 4. Build
 
 ### Reel engine
 
-One web page where each frame depends only on the time, so it renders the same on every run. It gives motion blur, glow, grain, letter-by-letter type, points that form words, and shaders. It needs Node, ffmpeg and Playwright with Chromium.
+One web page where each frame depends only on the time, so it renders the same on every run. It gives sharp type, clean motion blur, smooth gradients and glows, letter-by-letter moves, points that form words, and shaders. Draw backgrounds with `ground()` and soft light with `halo()`, never with canvas gradients or `shadowBlur`, which show steps in the dark. It needs Node, ffmpeg and Playwright with Chromium.
 
 ```bash
 cp SKILL_DIR/scripts/{engine.js,capture.mjs,sound.mjs,check.mjs} SKILL_DIR/assets/reel.html .
 # add two font files the user may use, named display.woff2 and label.woff2
-node capture.mjs reel.html draft.mp4 SECONDS 15 960x540        # quick draft
-node capture.mjs reel.html full.mp4 SECONDS 30 1920x1080 4     # 4 browsers at once
-python score.py && ffmpeg -y -i full.mp4 -i bed.wav -c:v copy -c:a aac -b:a 256k -shortest out.mp4   # draft sound: node sound.mjs reel.json bed.wav
-ffmpeg -y -i out.mp4 -c:v libx264 -preset slow -crf 23 -maxrate 12M -bufsize 24M -c:a copy -movflags +faststart send.mp4   # smaller file to send
+node capture.mjs reel.html draft.mkv SECONDS 15 960x540         # quick draft
+node capture.mjs reel.html still.png 0 30 3840x2160 1 TIME      # one exact still at full size
+node capture.mjs reel.html full.mkv SECONDS 30 3840x2160 3      # 3 browsers at once, 10 bits a channel
+python score.py                                                 # draft sound: node sound.mjs reel.json bed.wav
+C="-colorspace bt709 -color_primaries bt709 -color_trc iec61966-2-1"
+ffmpeg -y -i full.mkv -i bed.wav -c:v libx265 -preset medium -crf 14 -pix_fmt yuv420p10le $C -tag:v hvc1 -c:a aac -b:a 320k -shortest -movflags +faststart out.mp4      # the one to keep
+ffmpeg -y -i full.mkv -i bed.wav -vf scale=1920:-2:flags=lanczos,format=yuv420p -c:v libx264 -preset slow -crf 16 -x264-params aq-mode=3:aq-strength=1.1:deblock=1,1 $C -c:a aac -b:a 256k -shortest -movflags +faststart send.mp4   # for older players and quick sending
 ```
 
-`SECONDS` is the length set in `reel.html`. Leave `engine.js` alone. In `reel.html` replace every scene, word, color and font with ones made for the job: the starter only shows how three handovers work, so never ship its look. A sixth and seventh number for `capture.mjs` set the browser count and a start second, so you can redo only the part you changed. Expect 15 to 20 seconds of work per second of 1080p video on 4 cores with no graphics card.
+`SECONDS` is the length set in `reel.html`. Leave `engine.js` alone. In `reel.html` replace every scene, word, color and font with ones made for the job: the starter only shows how three handovers work, so never ship its look. A sixth and seventh number for `capture.mjs` set the browser count and a start second. Finished seconds stay in `OUT.parts`, so a stopped job carries on. Delete the parts you changed to redo only those. At 4K on 4 cores with no graphics card, expect 1 to 2 seconds of work a frame, longer for fast moves, and about 2.5 GB of memory for each browser. For a web page, use 10-bit files there too (AV1, and HEVC for Safari) with an 8-bit file as the last resort.
 
 Shots that work well, all drawn with the engine's helpers:
 
@@ -173,7 +189,7 @@ window.renderFrame = (frame, fps) => {
 Rendering without an error proves nothing about the picture. Every time:
 
 1. Make a contact sheet and open it. For 12 frames of a video that lasts LEN seconds: `ffmpeg -y -i out.mp4 -vf "fps=12/LEN:round=up,scale=480:-2,tile=4x3:padding=6" -frames:v 1 sheet.png`
-2. Open two or three full-size frames. Check text for clipping, overlap, spelling and low contrast.
+2. Open two or three full-size frames. Check text for clipping, overlap, spelling and low contrast. Then look at a dark scene brightened three times: `ffmpeg -ss TIME -i out.mp4 -frames:v 1 -vf "crop=1600:900,format=gbrp,lutrgb=r='min(val*3,255)':g='min(val*3,255)':b='min(val*3,255)'" dark.png`. Rings, blocks, halos around letters or doubled edges mean it isn't ready.
 3. Run `node check.mjs out.mp4 BPM` and open `strips.png`, which shows the frames on both sides of each cut. A handover should read as one move. Fix any blank frame, dead stretch or unsafe flashing it reports.
 4. Check the first and last frame, that nothing pops or leaves by accident, that feet don't slide and that loops join.
 5. Name the three weakest moments by time, why each is weak, and what you will change. Fix them and watch again. A promo gets this twice.

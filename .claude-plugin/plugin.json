@@ -1,8 +1,8 @@
 {
   "name": "creative-skills",
   "displayName": "Creative skills",
-  "version": "1.2.0",
-  "description": "Creative skills for Claude: motion graphics and video, posters and flyers, font pairings, color palettes, 3D websites, named looks such as Y2K chrome, and Bambu Lab print files.",
+  "version": "1.3.0",
+  "description": "Creative skills for Claude: motion graphics, video editing, cinematic 3D films, posters and flyers, font pairings, color palettes, 3D websites and Bambu Lab print files.",
   "author": {
     "name": "Moses",
     "url": "https://github.com/mnueman"
@@ -13,6 +13,9 @@
   "keywords": [
     "motion-graphics",
     "video",
+    "video-editing",
+    "captions",
+    "cinematic",
     "animation",
     "poster",
     "flyer",

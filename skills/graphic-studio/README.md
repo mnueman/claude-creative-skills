@@ -13,7 +13,7 @@ Makes still graphics with real light, metal, glass and texture instead of flat g
 
 ## Install
 
-In Claude Code, this installs all seven skills:
+In Claude Code, this installs all ten skills:
 
 ```
 /plugin marketplace add mnueman/claude-creative-skills
