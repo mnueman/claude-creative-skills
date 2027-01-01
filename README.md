@@ -87,7 +87,7 @@ Claude chooses a skill by reading its description, so you usually don't have to 
 
 ```
 /plugin marketplace add mnueman/claude-creative-skills
-/plugin install creative-skills@mnueman-skills
+/plugin install mnueman-creative-skills@mnueman-skills
 ```
 
 **Codex, Cursor and other agents, or a single skill**
@@ -100,6 +100,21 @@ npx skills add mnueman/claude-creative-skills --skill graphic-studio
 **Claude app and claude.ai:** download this repository, zip one folder from `skills/`, then open [claude.ai/plugins](https://claude.ai/plugins), press **Add**, choose **Upload plugin** and pick the ZIP. Turn on code execution in settings first. Repeat for each skill you want.
 
 **By hand:** copy any folder from `skills/` into `~/.claude/skills/`.
+
+## What the skills download
+
+Nothing runs when you install. While working on your request, Claude may download the tools a skill needs. No skill uploads your files to another service.
+
+| Skill | Fetches, when needed |
+|---|---|
+| motion-graphics-studio | Remotion, Motion Canvas, Playwright and Matter.js from npm. Manim, Blender (`bpy`), NumPy and SciPy from PyPI. CC0 sounds, about 1 GB, from two GitHub repos: `wyzowl/sfx-kit` and `sgossner/VSCO-2-CE` |
+| video-caption-editor | faster-whisper and OpenCV from PyPI, and the Whisper speech model from Hugging Face. Speech is turned into text on your computer |
+| cinematic-3d-film | Blender (`bpy`) from PyPI, Playwright from npm, CC0 models and textures from Poly Haven, and the same sounds |
+| y2k-visual-styles | Blender (`bpy`), SciPy and Pillow from PyPI, Playwright from npm, and three fonts from the Google Fonts repo on GitHub |
+| graphic-studio | Blender (`bpy`), SciPy and Pillow from PyPI, the fonts a design uses, and CC0 light, textures and models from Poly Haven and ambientCG |
+| award-site-builder | Blender (`bpy`) from PyPI, and the web libraries and CC0 assets a site needs |
+| bambu-print-files | Bambu Studio and its printer profiles from Bambu Lab's GitHub, if you don't have them. It asks first |
+| design-directions, font-pairing-library, color-palette-library | Nothing of their own. Pages you make may load fonts from Google Fonts |
 
 ## More of what it makes
 

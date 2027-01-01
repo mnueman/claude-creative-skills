@@ -134,7 +134,7 @@ You can't hear it, so measure it: the loudness jump at each cue should sit withi
 
 ### Remotion
 
-`npx create-video@latest --yes --blank --no-tailwind NAME`, then `npx remotion render COMPOSITION out.mp4`. Drive all motion from `useCurrentFrame()` with `interpolate` or `spring`. CSS animations run on their own clock and render wrong. If its browser download is blocked, add `--browser-executable=` with the path of an installed Chromium. Render the video; don't stop at the preview.
+`npx create-video@4.0.553 --yes --blank --no-tailwind NAME`, then `npm install` and `./node_modules/.bin/remotion render COMPOSITION out.mp4` in that folder. Drive all motion from `useCurrentFrame()` with `interpolate` or `spring`. CSS animations run on their own clock and render wrong. If its browser download is blocked, add `--browser-executable=` with the path of an installed Chromium. Render the video; don't stop at the preview.
 
 ### Motion Canvas
 

@@ -14,7 +14,7 @@ In Claude Code, this installs all ten skills:
 
 ```
 /plugin marketplace add mnueman/claude-creative-skills
-/plugin install creative-skills@mnueman-skills
+/plugin install mnueman-creative-skills@mnueman-skills
 ```
 
 Only this one, for Claude Code, Codex, Cursor and others:

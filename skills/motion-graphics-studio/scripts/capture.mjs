@@ -3,7 +3,7 @@
 import {createRequire} from 'node:module'; import {execSync, spawn} from 'node:child_process'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 const [page, out, sec, fps, size, jobs = '3', start = '0'] = process.argv.slice(2), [width, height] = size.split('x').map(Number), still = out.endsWith('.png');
 let pw; for (const r of [process.cwd() + '/node_modules', execSync('npm root -g').toString().trim()]) try { pw ??= createRequire(import.meta.url)(path.join(r, 'playwright')); } catch {}
-if (!pw) throw Error('Run: npm i -D playwright && npx playwright install chromium');
+if (!pw) throw Error('Run: npm i -D playwright@1.66.1 && npx playwright@1.66.1 install chromium');
 const root = fs.realpathSync(path.dirname(path.resolve(page))), missing = new Set(), total = still ? 1 : Math.round(sec * fps), first = Math.round(start * fps), n = Math.min(Number(jobs), total), enc = [];
 const types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.mp4': 'video/mp4', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.otf': 'font/otf'};
 // Serves only the page's own folder, on this computer only, so the page can draw its images but can't read other files.

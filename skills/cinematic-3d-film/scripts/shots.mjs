@@ -1,7 +1,7 @@
 // node shots.mjs page.html OUTDIR SECONDS FPS WxH [SCALE] : every frame of a page as a PNG, for a screen inside a 3D scene. Frames that look the same are copied, not photographed again
 import {createRequire} from 'node:module'; import {execSync} from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
 const [page, out, sec, fps, size, scale = '1'] = process.argv.slice(2), [width, height] = size.split('x').map(Number); let pw; for (const r of [process.cwd() + '/node_modules', execSync('npm root -g').toString().trim()]) try { pw ??= createRequire(import.meta.url)(path.join(r, 'playwright')); } catch {}
-if (!pw) throw Error('Run: npm i -D playwright && npx playwright install chromium');
+if (!pw) throw Error('Run: npm i -D playwright@1.66.1 && npx playwright@1.66.1 install chromium');
 // Serves only the page's own folder, on this computer only, so the page can't read other files.
 const root = fs.realpathSync(path.dirname(path.resolve(page))), types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ttf': 'font/ttf'};
 const server = http.createServer((q, r) => { try { if (q.headers.host !== host) throw 0; const f = fs.realpathSync(path.join(root, decodeURIComponent(q.url.split('?')[0]))), rel = path.relative(root, f); if (rel.startsWith('..') || path.isAbsolute(rel) || /(^|[\\/])\./.test(rel) || !fs.statSync(f).isFile()) throw 0;
