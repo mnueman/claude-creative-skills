@@ -6,7 +6,7 @@ The code behind the pictures on the front page. Claude wrote all of it with thes
 |---|---|---|
 | [record-fair-poster](record-fair-poster) | graphic-studio | Put `Caprasimo-Regular.ttf`, `ZillaSlab-Medium.ttf` and `ZillaSlab-SemiBold.ttf` from Google Fonts in `fonts/`. Take a 2000x2000 screenshot of `sleeve.html` and a 1000x1000 one of `label.html`. Then `python record.py sleeve.png label.png poster.png 1080 1350 48` |
 | [switch-site](switch-site) | award-site-builder | Open `index.html`. To render the frames again: `python render.py frames-png 1000 1250 48 0 81`, then save them as WebP in `frames/` |
-| [twisted-pot](twisted-pot) | bambu-print-files | `python planter.py twisted-pot.stl` makes the model. Slice it with Bambu Studio and the settings in `profiles/`, take `plate_1.gcode` out of the sliced file, then `python layers.py plate_1.gcode frames 1080 1350 24 0 59` |
+| [twisted-pot](twisted-pot) | bambu-print-files | `python planter.py twisted-pot.stl` makes the model. Slice it in Bambu Studio for the P1S with 0.20 mm Standard, Bambu PLA Basic and no supports, take `plate_1.gcode` out of the sliced file, then `python layers.py plate_1.gcode frames 1080 1350 24 0 59` |
 | [ferry-directions](ferry-directions) | design-directions | Open `compare.html` from a local server. For the same lettering put `BigShoulders`, `Newsreader`, `Newsreader-Italic`, `AlfaSlabOne-Regular` and `ZillaSlab-SemiBold` from Google Fonts in `fonts/` |
 
 The captioned clip was made with `skills/video-editor/scripts/cut.py`:
