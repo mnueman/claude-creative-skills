@@ -1,23 +1,26 @@
 ---
 name: video-caption-editor
-description: "Edits video you already recorded, from the command line, with no editing app. Use when the user has footage and wants it cut, trimmed or joined, pauses, ums or bad takes removed, captions or subtitles added, a long video, podcast, stream or talk turned into vertical clips for TikTok, Instagram Reels or YouTube Shorts, a talking-head video tidied, 16:9 reframed to 9:16, washed out iPhone HDR color fixed, sound cleaned or leveled, music added, or a video compressed or converted. Also for \"edit this\", \"make a reel out of this\" or \"find the best parts\". Cuts on the spoken words, keeps the face in frame, captions word by word, sets loudness and checks the result. To make a video from nothing, such as a showreel, logo animation or explainer, use motion-graphics-studio. For a realistic 3D film use cinematic-3d-film."
+description: "Edits or finishes video that already exists, and films real web apps, from the command line with no editing app. Recorded footage: cut, trim, join, remove pauses, ums or bad takes, add captions or subtitles, turn a long video, podcast or stream into vertical clips for TikTok, Instagram Reels or YouTube Shorts, reframe 16:9 to 9:16, fix washed out iPhone HDR color, clean up sound, compress or convert. Finished video: fit a song to its exact length, place a voiceover, add click and whoosh sounds, set loudness, export for each platform. Product demo or screen recording of a website or app: drives it in a browser, zooms to each click and adds captions. Also for \"edit this\", \"make a reel out of this\", \"add music\" or \"record a demo of my app\". To make a video from nothing, such as a showreel, logo animation or explainer, use motion-graphics-studio. For a realistic 3D film use cinematic-3d-film."
 license: MIT
 ---
 
 # Video caption editor
 
-Footage in, finished video out. The edit is choosing what stays. The script does the mechanical part the same way every time. Never touch the original file. Work in a new folder and deliver the MP4, not instructions.
+Real pictures in, finished video out. The edit is choosing what stays. The scripts do the mechanical part the same way every time. Never touch the original file. Work in a new folder and deliver the MP4, not instructions.
 
 ## 1. Settle the job
 
-Take these from the request or choose them and say so. Ask only if a wrong guess would waste the whole edit.
+Take these from the request or choose them and say so. Ask only when guessing wrong means starting the edit over.
 
 | The ask | Do |
 |---|---|
 | "Cut out the pauses", trim, join, convert, compress | Just that, nothing else. No captions or music nobody asked for |
 | A talking-head clip to post | One best take, pauses out, 1080x1920, captions, -14 LUFS |
 | Clips from a long video | Section 3. Show the shortlist, then cut the best ones |
-| Screen recording | Keep 16:9, or for vertical crop to the part that matters. Never crop away what is being shown |
+| Screen recording they made | Keep 16:9, or for vertical crop to the part that matters. Never crop away what is being shown |
+| A demo of a web app that runs | Section 7. Film it fresh, so it's sharp and can be made again |
+| The video is done, it needs sound | Section 5 only. Don't recut it |
+| "I need it for Instagram and YouTube" | Section 6 |
 
 - **Size:** 1080x1920 for TikTok, Reels and Shorts, 1920x1080 for YouTube, 1080x1350 for a feed post.
 - **Length:** a clip is as long as the idea, usually 20 to 60 seconds.
@@ -68,26 +71,79 @@ ve/bin/python cut.py talk.mp4 out.mp4 --words words.json --keep 12.4-41.8 --fram
 
 **Captions.** Pick a heavy, readable font with an open license (`font-pairing-library` can help, if installed). Two to four words at a time, the spoken word in one accent color, sentence case or the font's natural caps. They sit above the app's buttons and below the face. If captions land on a mouth, move them.
 
-## 5. Add to it only when it helps
+## 5. Sound and graphics
 
-- **A graphic on a spoken word** (name tag, number, list, chart): make it with `motion-graphics-studio` as a clip with a transparent background, then lay it on at the word's time in the cut video. Two or three a minute is plenty, never on the face.
-- **Music** under speech, ducked while someone talks. Use a track the user owns or a CC0 one, never a charting song.
+- **A graphic on a spoken word** (name tag, number, list, chart): make it with `motion-graphics-studio` as a clip with a transparent background, then lay it on at the word's time in the cut video. Two or three a minute is plenty, never on the face. Axes and boxes may arrive about 0.2 s early. The number or answer lands on the word, never before it.
+- **Name tag:** lower left, inside 5% of every edge, on its own backing so it reads over anything. In under 0.5 s, still for 4 to 6 s, out faster. First and last frames empty.
+- **Hum or hiss:** `-af "highpass=f=80,afftdn=nf=-25"` before cutting. Stop before the voice sounds watery.
 
 ```bash
-# card.mov appears at 3.0 s, music loops underneath at a low level
-ffmpeg -i out.mp4 -itsoffset 3.0 -i card.mov -stream_loop -1 -i music.wav -filter_complex "[0:v][1:v]overlay=(W-w)/2:H*0.1:eof_action=pass[v];[2:a]volume=-18dB[m];[0:a]asplit[a][k];[m][k]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[d];[a][d]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.84[o]" -map "[v]" -map "[o]" -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -movflags +faststart final.mp4
+# card.mov appears at 3.0 s
+ffmpeg -i out.mp4 -itsoffset 3.0 -i card.mov -filter_complex "[0:v][1:v]overlay=(W-w)/2:H*0.1:eof_action=pass[v]" -map "[v]" -map 0:a? -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a copy -movflags +faststart card.mp4
 ```
 
-- **Hum or hiss:** `-af "highpass=f=80,afftdn=nf=-25"` before cutting. Stop before the voice sounds watery.
-- **Smaller file:** `-c:v libx264 -crf 24 -preset slow`, then look at a face at full size.
-- **Join clips** of different sizes by running each through `cut.py` with the same `--frame` first, then `ffmpeg -f concat`.
+Music, narration and sound effects go on last, in one pass, with `finish.py` (`pip install librosa`):
 
-## 6. Check before delivering
+```bash
+ve/bin/python finish.py cut.mp4 final.mp4 --music song.wav --drop 10 --voice voice.json --sounds marks.json
+```
+
+- **Music** is cut or repeated on bar lines, where two bars sound alike, so it keeps its real start and, when it fits, its real ending. Otherwise it fades out and says so. `--drop` puts the song's big moment on a second of the video. If it picks the wrong moment, give `--hit`. Use a track the user owns or a CC0 one, never a charting song.
+- It writes `final.beats.json`. Move picture cuts within 0.1 s of a beat onto it, if the picture is still open.
+- **Narration:** one file per line, `at` where its step starts. A line too long is sped up by 10% at most, and it says which lines still don't fit. Then shorten the words. Record or make the voice before timing any picture to it.
+- **Sounds** sit on the exact frame something lands, about 10 dB under what's playing. Take the times from the edit or the log, never by guessing. Not every cut gets one. A real recorded sound beats these made ones.
+- Tested on a made-up 120 bpm song at 27, 40 and 95 seconds, and with narration that fits, nearly fits and doesn't. Real songs with a loose or changing tempo were not tested, so check each join it prints.
+
+## 6. One video, several places
+
+| For | Size | Note |
+|---|---|---|
+| TikTok, Reels, Shorts | 1080x1920 | Keep words out of the top 12%, the bottom 25% and the right edge |
+| YouTube, X, LinkedIn, a site | 1920x1080 | |
+| Feed post | 1080x1350 | |
+| README or chat | 800 wide GIF, 10 s or less | `-vf "fps=15,scale=800:-1,split[a][b];[a]palettegen[p];[b][p]paletteuse"` |
+| App Store preview | Look up Apple's current sizes first | Only real footage of the app |
+
+Length and file limits change, so look up the current one before a tight export. Decide the crop shot by shot: write down what must stay visible in each shot, set `--face` for it, and check one still per shot before the full render. When nothing may be lost, put the whole picture over a blurred copy of itself:
+
+```bash
+ffmpeg -i wide.mp4 -filter_complex "[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=40,eq=brightness=-0.12[c];[b]scale=1080:-2[d];[c][d]overlay=0:(H-h)/2" -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a copy tall.mp4
+```
+
+**Join clips** of different sizes by running each through `cut.py` with the same `--frame` first, then `ffmpeg -f concat`. **Smaller file:** `-c:v libx264 -crf 24 -preset slow`, then look at a face at full size.
+
+## 7. Film a real web app
+
+A demo written as a list of steps can be filmed again after every change. Use a local or test copy with made-up data, because it really clicks. Never film real customers, keys or private messages.
+
+Plan first: three things at most, each one where the screen visibly changes. Start on the result if it's the best picture. Captions of five words or fewer, saying what the person gets.
+
+```json
+{ "url": "http://localhost:3000", "size": [1440, 900], "steps": [
+  { "click": "#new", "look": "#form", "say": "Start a crossing" },
+  { "type": ["#name", "08:40 North pier"], "say": "Type it once" },
+  { "click": "#save", "look": "#added", "say": "It is on the board", "hold": 1600 },
+  { "wait": 600, "wide": true } ] }
+```
+
+`look` is the thing that changed. It waits for it, then the camera goes there. Also `hover`, `press` and `scroll`, and `"down": 1400` to keep the button held. `"hide": [".cookie-bar"]` covers clutter, and `"login": "state.json"` is a saved Playwright sign-in, which must never be shared or committed.
+
+`record.mjs` drives the app and saves sharp frames with a log of every click. `demo.py` turns them into a film with a camera, a large smooth cursor and captions.
+
+```bash
+node record.mjs story.json shots && ve/bin/python demo.py shots demo.mp4 --font font.ttf      # Playwright, opencv, pillow
+ve/bin/python finish.py demo.mp4 final.mp4 --music song.wav --sounds demo.sounds.json
+```
+
+If a step fails it stops and names it. Fix the step, don't film around it. About 3 s of work per second of film. Tested on a small form page. Not tested on a page with video or heavy animation. For vertical, set `"size": [430, 760]` so the app shows its phone layout, and `--size 1080x1920`.
+
+## 8. Check before delivering
 
 Look at the contact sheet the script writes, then at single frames at full size: the first frame, one just after each cut, each graphic, the last frame.
 
 - The first frame is a good cover: not blank, not mid-blink.
 - No head cut off, no caption on a face, no word cut in half, no caption spelled wrong.
+- Every claim on screen is true of the product today. No invented numbers, quotes or customers.
 - Sound and picture are the same length, and loudness is near the target.
 - Claude can't hear, so tell the user that loudness and silence are measured, not listened to.
 

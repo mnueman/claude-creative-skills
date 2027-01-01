@@ -1,0 +1,9 @@
+{ "url": "http://localhost:8000/", "size": [960, 640], "steps": [
+  {"click": "#new", "look": "#form", "hold": 200},
+  {"type": ["#what", "Squeaky pedals"], "look": "#form", "hold": 200},
+  {"click": "#add", "look": "#list li.new", "hold": 500},
+  {"click": "#list li.new .tick", "hold": 600},
+  {"click": "#list li:nth-child(3) .hold", "down": 1350, "look": "#toast", "hold": 900},
+  {"click": "#undo", "hold": 900},
+  {"wait": 300, "wide": true}
+] }

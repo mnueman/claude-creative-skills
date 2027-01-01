@@ -1,8 +1,8 @@
 {
   "name": "mnueman-creative-skills",
   "displayName": "Creative skills",
-  "version": "1.5.0",
-  "description": "Ten Claude skills for creative work: motion graphics, video editing, 3D films, posters, fonts, colors, 3D websites and Bambu Lab prints.",
+  "version": "1.6.0",
+  "description": "Eleven Claude skills for creative work: motion graphics, video editing, UI animation, 3D films, posters, fonts, colors, 3D websites and Bambu Lab prints.",
   "author": {
     "name": "Moses",
     "url": "https://github.com/mnueman"
@@ -17,6 +17,9 @@
     "captions",
     "cinematic",
     "animation",
+    "ui-animation",
+    "micro-interactions",
+    "product-demo",
     "poster",
     "flyer",
     "thumbnail",

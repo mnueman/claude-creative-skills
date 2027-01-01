@@ -12,7 +12,7 @@ The recipe: one idea that belongs to this subject, a hero object that looks phot
 
 1. Write down in one sentence what the site is: a blog, a portfolio, a product page or a tool. A blog is about the writing, so don't turn it into a sales pitch.
 2. Check the facts with the owner: name, title, city, links. Their current site is often out of date.
-3. Find the idea in the subject's own objects. A coffee roaster has a drum, a crack and smoke. A bank has a vault. Test it by swapping in a competitor's name: if the page still makes sense, look for a better idea.
+3. Find the idea in the subject's own objects. A coffee roaster has a drum, a crack and smoke. A bank has a vault. If another company in the same trade could use the page unchanged, look for a better idea.
 4. Choose the one scene people will describe to a friend. Spend most of the effort there and let the rest of the page be calm.
 5. Save this as a short `DESIGN.md` with the palette, fonts and the verbs the page moves with (pours, snaps, drifts).
 
@@ -34,6 +34,30 @@ The recipe: one idea that belongs to this subject, a hero object that looks phot
 - Measure every section once, and again on resize. Reading `getBoundingClientRect` or `offsetTop` inside the animation loop causes stutter.
 - Let the visitor do something with the subject: turn it, open it, try to break it. Decoration is forgotten, a toy is not.
 - Each scene should hand over to the next: a pour of liquid fills the view, and its color is the background of what follows.
+
+**Scroll scenes**
+
+- One number from 0 to 1 runs the whole scene. Movement tied to scroll is linear, because the hand does the easing.
+- A scene says one thing, then rests for its last 15 percent, or people scroll past the ending.
+- Never change scroll speed or snap someone who is reading.
+- Ideas that work: an object taken apart and labelled, a camera path through one room, a line drawn along a route, a wall of work sliding sideways, one sentence filling in word by word, a day passing.
+
+Where the browser can do it, CSS alone runs it off the main thread. Tested in Chromium. With reduced motion, and in browsers without it, people see the finished state.
+
+```css
+.scene { height: 300vh; view-timeline: --s block; }                /* taller = slower */
+.stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .stage .object { animation: turn linear both; animation-timeline: --s; animation-range: contain 0% contain 100%; }
+  .stage .line   { animation: show linear both; animation-timeline: --s; animation-range: contain var(--a) contain var(--b); }
+} }
+@keyframes turn { from { transform: rotate(-12deg) scale(.8); } to { transform: rotate(0) scale(1); } }
+@keyframes show { from { opacity: 0; transform: translateY(24px); } }
+```
+
+`<p class="line" style="--a:20%;--b:35%">` appears in that part of the scene.
+
+With GSAP ScrollTrigger: pin the section and animate what is inside it, never the pinned element. Use `ease: "none"` on anything that moves sideways with scroll. Create triggers in page order. Refresh once after fonts and pictures load, not on every frame. In React, clean up with `useGSAP`. On phones drop the pin if the scene can do without it.
 
 **Effects that earned their place**
 

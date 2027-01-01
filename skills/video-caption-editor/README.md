@@ -1,6 +1,6 @@
-# Video Caption Editor: cut, caption and reframe footage with Claude
+# Video Caption Editor: cut, caption and reframe footage, add music, and record app demos with Claude
 
-Turns recorded footage into a finished video: pauses out, face in frame, captions word by word, sound at the right level. No editing app, and no upload to an editing service.
+Turns recorded footage into a finished video: pauses out, face in frame, captions word by word, sound at the right level. It also fits music to a finished video and films a demo of your web app. No editing app, and no upload to an editing service.
 
 ## What to ask
 
@@ -8,10 +8,12 @@ Turns recorded footage into a finished video: pauses out, face in frame, caption
 - "Find the three best clips in this podcast and make them vertical"
 - "My iPhone video looks washed out, fix it"
 - "Make this video smaller without it looking bad"
+- "Fit this song to my video and land the drop at 12 seconds"
+- "Record a demo of my app that zooms in on each click"
 
 ## Install
 
-In Claude Code, this installs all ten skills:
+In Claude Code, this installs all eleven skills:
 
 ```
 /plugin marketplace add mnueman/claude-creative-skills
@@ -37,11 +39,17 @@ The skill doesn't send it to a transcription or editing service. Speech is turne
 **How does it turn a wide video into a vertical one?**
 It finds the face in each piece and crops around it. The crop holds still inside a piece, because a drifting one looks like a mistake.
 
+**Can Claude record a product demo of my website or app?**
+Yes, if it runs in a browser. You or Claude write the steps in a short file. It clicks and types like a person, the camera moves to what changed, and the same file films it again after you change the app. Example: [the repair board](../ui-motion).
+
+**Can it make a song fit the exact length of a video?**
+Yes. It cuts or repeats the song on bar lines, keeps the real ending when that fits, and can land the big moment on a second you choose. It was tested on a made-up song with a steady beat, at 27, 40 and 95 seconds. Songs that change tempo need a closer look.
+
 **What does it need?**
-ffmpeg and Python. It installs OpenCV to find faces and faster-whisper for the words. To make a video from nothing, use [motion-graphics-studio](../motion-graphics-studio).
+ffmpeg and Python. It installs OpenCV to find faces, faster-whisper for the words, librosa to find the beat and Playwright to film a web app. To make a video from nothing, use [motion-graphics-studio](../motion-graphics-studio).
 
 ## Files
 
-Instructions: [SKILL.md](SKILL.md). Included: `scripts/cut.py` (cut, crop, captions, HDR to normal color, loudness), `scripts/words.py` (speech to timed words).
+Instructions: [SKILL.md](SKILL.md). Included: `scripts/cut.py` (cut, crop, captions, HDR to normal color, loudness), `scripts/words.py` (speech to timed words), `scripts/finish.py` (music, narration and sound effects), `scripts/record.mjs` and `scripts/demo.py` (film a web app).
 
 License: MIT. Part of [Claude creative skills](../../README.md).

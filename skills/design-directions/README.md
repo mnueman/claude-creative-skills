@@ -11,7 +11,7 @@ Builds three different first screens with the same content and puts them on one 
 
 ## Install
 
-In Claude Code, this installs all ten skills:
+In Claude Code, this installs all eleven skills:
 
 ```
 /plugin marketplace add mnueman/claude-creative-skills

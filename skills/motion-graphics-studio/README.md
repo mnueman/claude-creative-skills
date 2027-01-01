@@ -14,7 +14,7 @@ Turns a request into a finished MP4, made from code. No After Effects, no video 
 
 ## Install
 
-In Claude Code, this installs all ten skills:
+In Claude Code, this installs all eleven skills:
 
 ```
 /plugin marketplace add mnueman/claude-creative-skills
@@ -48,6 +48,6 @@ That is [video-caption-editor](../video-caption-editor). For 3D that looks filme
 
 ## Files
 
-Instructions: [SKILL.md](SKILL.md). Included: `scripts/engine.js` (sharp type, motion blur, smooth gradients, points, shaders), `scripts/capture.mjs` (any web page to 10-bit video or a still), `scripts/mixer.py` and `scripts/get-sounds.sh` (soundtrack from recorded sounds), `scripts/sound.mjs` (quick drum bed), `scripts/check.mjs`, `scripts/render_motion_canvas.mjs`, `assets/reel.html`, `assets/score.py`, `assets/motion-canvas/`.
+Instructions: [SKILL.md](SKILL.md). Included: `scripts/engine.js` (sharp type, motion blur, smooth gradients, points, shaders), `scripts/capture.mjs` (any web page to 10-bit video or a still), `scripts/mixer.py` and `scripts/get-sounds.sh` (soundtrack from recorded sounds), `scripts/sound.mjs` (quick drum bed), `scripts/check.mjs`, `scripts/render_motion_canvas.mjs`, `references/film-ideas.md` (explainers, shot ideas, cuts, handmade looks, a last review), `assets/reel.html`, `assets/score.py`, `assets/motion-canvas/`.
 
 License: MIT. Part of [Claude creative skills](../../README.md).

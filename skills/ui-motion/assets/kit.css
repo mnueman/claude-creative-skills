@@ -1,0 +1,54 @@
+:root {
+  --out: cubic-bezier(.2, .8, .2, 1);       /* arriving, and anything a person just asked for */
+  --move: cubic-bezier(.6, 0, .2, 1);       /* something already on screen going somewhere else */
+  --drawer: cubic-bezier(.3, .75, 0, 1);    /* big sheets */
+  --fast: 120ms; --base: 180ms; --slow: 280ms;
+}
+/* press */
+.btn { transition: scale var(--fast) var(--out), background-color var(--fast); }
+.btn:active { scale: .97; }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background-color: var(--hover, #eee); } }
+
+/* menu, popover: grows out of the button that opened it */
+.menu { transform-origin: var(--origin, top left); opacity: 0; scale: .96;
+  transition: opacity var(--base) var(--out), scale var(--base) var(--out), display var(--base) allow-discrete, overlay var(--base) allow-discrete; }
+.menu:popover-open { opacity: 1; scale: 1; }
+@starting-style { .menu:popover-open { opacity: 0; scale: .96; } }
+.menu:not(:popover-open) { transition-duration: var(--fast); }
+
+/* dialog: comes from the middle, backdrop fades with it */
+.dialog { opacity: 0; scale: .97; transition: opacity var(--base) var(--out), scale var(--base) var(--out), display var(--base) allow-discrete, overlay var(--base) allow-discrete; }
+.dialog[open] { opacity: 1; scale: 1; }
+@starting-style { .dialog[open] { opacity: 0; scale: .97; } }
+.dialog::backdrop { background: rgb(0 0 0 / 0); transition: background-color var(--base), display var(--base) allow-discrete, overlay var(--base) allow-discrete; }
+.dialog[open]::backdrop { background: rgb(0 0 0 / .45); }
+@starting-style { .dialog[open]::backdrop { background: rgb(0 0 0 / 0); } }
+
+/* sheet: always travels its own height */
+.sheet { position: fixed; inset: auto 0 0; translate: 0 100%; visibility: hidden; transition: translate 360ms var(--drawer), visibility 360ms; }
+.sheet.on { translate: 0 0; visibility: visible; }
+
+/* accordion: the one honest place to animate size. Keep it short and the content small */
+.fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--slow) var(--out); }
+.fold > * { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility var(--slow); }
+.fold.on { grid-template-rows: 1fr; } .fold.on > * { visibility: visible; }
+
+/* list arriving: 30 to 50 ms apart, and capped so the last row never waits */
+.row { transition: opacity var(--base) var(--out), translate var(--base) var(--out); transition-delay: calc(min(var(--i), 6) * 35ms); }
+@starting-style { .row { opacity: 0; translate: 0 8px; } }
+
+/* hold to confirm: fills slowly while held, empties fast when let go */
+.hold { position: relative; } .hold::after { content: ""; position: absolute; inset: 0; background: rgb(200 0 0 / .25); clip-path: inset(0 100% 0 0); transition: clip-path 160ms var(--out); }
+.hold:active::after { clip-path: inset(0); transition: clip-path 1.2s linear; }
+
+/* label swap inside a button that waits: same box, so nothing jumps */
+.swap { display: inline-grid; } .swap > * { grid-area: 1 / 1; opacity: 0; filter: blur(2px); transition: opacity var(--base), filter var(--base); }
+.swap > [data-on] { opacity: 1; filter: none; }
+
+/* reduced motion: keep the fade that explains, drop the travel */
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .menu, .dialog { scale: 1; }
+  .sheet { translate: 0 0; opacity: 0; transition: opacity var(--fast), visibility var(--fast); } .sheet.on { opacity: 1; }
+  .row { translate: none; transition-delay: 0ms; } .fold { transition: none; }
+  @starting-style { .menu:popover-open, .dialog[open] { scale: 1; opacity: 0; } .row { translate: none; opacity: 0; } }
+}

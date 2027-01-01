@@ -11,7 +11,7 @@ Working notes for building cinematic websites with photoreal renders, WebGL and 
 
 ## Install
 
-In Claude Code, this installs all ten skills:
+In Claude Code, this installs all eleven skills:
 
 ```
 /plugin marketplace add mnueman/claude-creative-skills

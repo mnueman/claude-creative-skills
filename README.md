@@ -1,6 +1,6 @@
-# Claude creative skills: motion graphics, video editing, 3D films, posters, fonts, colors, 3D websites and 3D printing
+# Claude creative skills: motion graphics, video editing, UI animation, 3D films, posters, fonts, colors, 3D websites and 3D printing
 
-Ten free [Agent Skills](https://agentskills.io) that make Claude finish creative work instead of describing it. Ask for a promo video and you get an MP4 with sound. Ask for a flyer and you get a rendered poster. They work in Claude Code and the Claude app, and the `SKILL.md` format also works in other coding agents that support it, such as Codex and Cursor.
+Eleven free [Agent Skills](https://agentskills.io) that make Claude finish creative work instead of describing it. Ask for a promo video and you get an MP4 with sound. Ask for a flyer and you get a rendered poster. They work in Claude Code and the Claude app, and the `SKILL.md` format also works in other coding agents that support it, such as Codex and Cursor.
 
 <p align="center"><a href="skills/motion-graphics-studio"><img src="assets/motion-graphics-reel.gif" width="100%" alt="Motion graphics reel made entirely from code by Claude: a dot becomes a background, letters slide in, a liquid chrome drop, a wave of cubes and 70,000 points"></a></p>
 
@@ -58,16 +58,24 @@ Ten free [Agent Skills](https://agentskills.io) that make Claude finish creative
 "Pick colors for a music app in dark mode"
 </td>
 </tr>
+<tr>
+<td colspan="3" valign="top">
+<a href="skills/ui-motion"><img src="assets/examples/ui-motion.gif" width="100%" alt="A yellow bike repair board being used: a form opens from its button, a new row slides in, a tick draws itself, a button fills while held, and a removed row comes back with Undo"></a><br>
+<b><a href="skills/ui-motion">ui-motion</a></b> made it move, <b><a href="skills/video-caption-editor">video-caption-editor</a></b> filmed it<br>
+"Make this app feel alive, then record a demo of it"
+</td>
+</tr>
 </table>
 
-Claude made or edited every picture here with these skills. The code for the poster, the website, the pot and the ferry pages is in [`examples/`](examples). The black and white clip is from *His Girl Friday* (1940), which is in the public domain in the US.
+Claude made or edited every picture here with these skills. The code for the poster, the website, the pot, the ferry pages and the repair board is in [`examples/`](examples). The black and white clip is from *His Girl Friday* (1940), which is in the public domain in the US.
 
 ## The skills
 
 | Skill | What it does | Ask for |
 |---|---|---|
 | [motion-graphics-studio](skills/motion-graphics-studio) | Motion graphics and video from code: showreels, promos, logo animation, explainers, math animation, 3D characters, physics. Uses a built-in engine, Remotion, Motion Canvas, Manim, Blender or Matter.js | "Make a 15 second promo video for my app" |
-| [video-caption-editor](skills/video-caption-editor) | Edits footage you recorded: cuts pauses, makes vertical clips, adds captions, fixes iPhone HDR color, levels the sound | "Cut the pauses and add captions" |
+| [video-caption-editor](skills/video-caption-editor) | Edits footage you recorded: cuts pauses, makes vertical clips, adds captions, fixes iPhone HDR color. Fits music and voice to a finished video, and films demos of web apps | "Cut the pauses and add captions" |
+| [ui-motion](skills/ui-motion) | Animations, transitions and micro-interactions in websites and apps: builds them, fixes janky ones, finds missing feedback, and tests them in a browser | "Make this menu feel nicer" |
 | [cinematic-3d-film](skills/cinematic-3d-film) | Short films and ads that look shot with a real camera, in Blender, with a working screen in the scene | "Make an ad with my app on a laptop at night" |
 | [graphic-studio](skills/graphic-studio) | Posters, flyers, covers, YouTube thumbnails and 3D chrome lettering with real light and materials from Blender | "Design a Y2K flyer for Friday's party" |
 | [y2k-visual-styles](skills/y2k-visual-styles) | Looping videos and posters of your words in a named style: Y2K chrome, acid rave, Frutiger Aero | "Make a Y2K chrome loop that says DIAL UP" |
@@ -79,7 +87,17 @@ Claude made or edited every picture here with these skills. The code for the pos
 
 Claude chooses a skill by reading its description, so you usually don't have to name one. If it misses, say "use graphic-studio".
 
-**Which one for video?** If you already have footage, `video-caption-editor`. If the video starts from nothing, `motion-graphics-studio`. If it should look filmed, `cinematic-3d-film`.
+**Which one for what?** There is one skill for each thing you end up with:
+
+| You want | Use |
+|---|---|
+| A video from footage you have, sound on a finished video, or a demo of a web app | `video-caption-editor` |
+| A video from nothing | `motion-graphics-studio`, or `cinematic-3d-film` if it should look filmed, or `y2k-visual-styles` for those looks |
+| A picture that holds still | `graphic-studio` |
+| A website | `design-directions` to choose a look, `award-site-builder` for a showy one |
+| Motion inside a website or app | `ui-motion` |
+| Fonts or colors for any of these | `font-pairing-library`, `color-palette-library` |
+| A 3D print | `bambu-print-files` |
 
 ## Install
 
@@ -108,7 +126,8 @@ Nothing runs when you install. While working on your request, Claude may downloa
 | Skill | Fetches, when needed |
 |---|---|
 | motion-graphics-studio | Remotion, Motion Canvas, Playwright and Matter.js from npm. Manim, Blender (`bpy`), NumPy and SciPy from PyPI. CC0 sounds, about 1 GB, from two GitHub repos: `wyzowl/sfx-kit` and `sgossner/VSCO-2-CE` |
-| video-caption-editor | faster-whisper and OpenCV from PyPI, and the Whisper speech model from Hugging Face. Speech is turned into text on your computer |
+| video-caption-editor | faster-whisper and OpenCV from PyPI, and the Whisper speech model from Hugging Face. Speech is turned into text on your computer. For music librosa from PyPI, and for app demos Playwright from npm |
+| ui-motion | Playwright from npm, NumPy and Pillow from PyPI |
 | cinematic-3d-film | Blender (`bpy`) from PyPI, Playwright from npm, CC0 models and textures from Poly Haven, and the same sounds |
 | y2k-visual-styles | Blender (`bpy`), SciPy and Pillow from PyPI, Playwright from npm, and three fonts from the Google Fonts repo on GitHub |
 | graphic-studio | Blender (`bpy`), SciPy and Pillow from PyPI, the fonts a design uses, and CC0 light, textures and models from Poly Haven and ambientCG |

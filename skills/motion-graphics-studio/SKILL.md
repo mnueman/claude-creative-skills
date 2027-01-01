@@ -24,11 +24,13 @@ If two fit, use the one already in the project. If neither is there, use the ree
 
 ## 2. Settle the shot first
 
-Take these from the request, or choose them and say so. Ask only if a wrong guess would waste the whole job.
+Take these from the request, or choose them and say so. Ask only when guessing wrong means starting over.
 
 - **Size:** 1080x1920 for TikTok, Reels and Shorts, 1920x1080 for YouTube and slides, 1080x1080 for feed posts.
 - **Rate:** 30 fps for social and explainers, 60 for fast motion, 24 for characters.
-- **Shot list:** one line a scene with its start time, what moves, and the one thing to notice.
+- **Shot list:** one line a scene with its start time, what moves, and the one thing to notice. Between scenes, write what carries over the cut: a shape, color, position or speed.
+- **Explaining something technical** (a post, a finding, a repo): list each claim with its source first. One idea, a hook of eight words or fewer on frame one, twelve words on screen at most, something new every 2 to 3 seconds, secrets replaced.
+- **Need shot ideas, a handmade look** (clay, bricks, cut paper, whiteboard) **or a strict last review?** Read `references/film-ideas.md`.
 - **Reading time:** read the on-screen words aloud at a normal pace, then add a second. A line that can't stay that long needs fewer words.
 - **Look:** two or three colors plus one accent used once, and one or two fonts. The user's brand wins. If `font-pairing-library` or `color-palette-library` is installed, load it before picking.
 - **Reference:** if the user sends a video they like, pull stills at 15 a second around each cut and learn its pace, handovers, blur and light. Don't take its words, colors or shots.
@@ -57,7 +59,7 @@ Think in frames, because that is what the viewer gets. At 30 fps:
 Use this for every promo, intro, reel or social piece, in any tool. It is the difference between slides that move and motion design.
 
 1. **Beat grid.** Pick a tempo first (120 to 130 BPM for energy, 80 to 100 for calm) and count every start, cut and hit in beats, not seconds. At 128 BPM one beat is about 14 frames at 30 fps. A scene is 2 to 4 beats.
-2. **Handovers, not cuts.** The last thing in one scene is the first thing in the next. A dot grows until it is the background. The camera dives into one tile of a grid and that tile is the next hero. Squares close like a shutter. A solid bursts into points that spell the next line. Plan these before the scenes. Save hard cuts for one short montage.
+2. **Handovers, not cuts.** The last thing in one scene is the first thing in the next. A small circle swells until it fills the frame. The camera dives into one tile of a grid and that tile is the next hero. Squares close like a shutter. A solid bursts into points that spell the next line. Plan these before the scenes. Save hard cuts for one short montage.
 3. **Real motion blur, only while something moves.** Average several moments inside each frame with the shutter a quarter open, close enough together that nothing travels more than 1.5 pixels between two. Too few shows as stacked ghost copies of the letters. Type that stands still gets one sample and stays sharp. The engine works this out for each frame.
 4. **Pace changes.** Slow open, build, a run of 3 to 5 quick shots (half a beat for a picture or one word, a beat and a half for a line to read), a near-empty beat, the biggest hit, then hold the end card for at least 4 beats.
 5. **Never cut to an empty frame.** Start entrances a quarter beat early so something is already moving on the cut.
