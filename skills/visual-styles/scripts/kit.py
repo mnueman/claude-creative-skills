@@ -88,7 +88,8 @@ def gpu(s):
         found = [d for d in p.devices if d.type == kind]
         if found:
             for d in p.devices: d.use = d.type == kind
-            s.cycles.device = 'GPU'; print('Rendering on', found[0].name); return
+            s.cycles.device = 'GPU'; s.cycles.denoising_use_gpu = True     # denoising on the processor can take longer than the render
+            print('Rendering on', found[0].name); return
     print('Rendering on the processor')
 
 def render(out, w, h, spp, first, last, frames, pose, look='AgX - Punchy', bounces=6, view='AgX'):
