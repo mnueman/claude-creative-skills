@@ -38,6 +38,7 @@ Take these from the request, or choose them and say so. Ask only when guessing w
 
 - **Size:** 1080x1920 for TikTok, Reels and Shorts, 1920x1080 for YouTube and slides, 1080x1080 for feed posts.
 - **Rate:** 30 fps for social and explainers, 60 for fast motion, 24 for characters.
+- **A story, or a person's own work** (a blog, portfolio, channel): show whose it is from the first seconds, not only on the end card. "We" and product-style headlines turn it into an ad, so write in first person and keep one small mark on screen. Let each scene answer the question the last one raised. Count reading time from when the line stops moving.
 - **Shot list:** one line a scene with its start time, what moves, and the one thing to notice. Between scenes, write what carries over the cut: a shape, color, position or speed.
 - **Explaining something technical** (a post, a finding, a repo): list each claim with its source first. One idea, a hook of eight words or fewer on frame one, twelve words on screen at most, something new every 2 to 3 seconds, secrets replaced.
 - **Need shot ideas, a handmade look** (clay, bricks, cut paper, whiteboard) **or a strict last review?** Read `references/film-ideas.md`.
@@ -87,6 +88,8 @@ Most reels that look washed out, blown out or blurry, even in 4K, have one of th
 - **Color split at the edges, dark corners, grain.** They read as a bad export, and grain turns to mush once compressed. The engine adds noise of one brightness step, too fine to see, which hides banding.
 - **Dark gradients in 8 bits.** They need more than that from start to finish: `ground()`, 10-bit capture, 10-bit delivery.
 - **Pictures shown larger than they were rendered.** A 1920 wide 3D frame stretched to 4K looks soft. Check every source's size before the long render.
+- **Only one kind of scene tested at full size.** Drawn lines can look smooth small and like strings of beads at 4K. Render one full-size frame of every kind of scene first. For drawn lines, place the dabs closer and make the artwork three times the size.
+- **3D objects switched on or off.** Hiding something from one frame to the next reads as a glitch. Grow it, fade it or move it past the edge over a few frames.
 - **Blown-out metal.** In 3D frames, measure how much of the object is pure white. More than a thin highlight means a light or white card fills a whole face, so dim it. Lights fade in and out, never switch on in one frame.
 - **Rough 3D at full size.** View one frame at actual pixels first. Shapes made from a pixel mask have stair-stepped edges, and a small reflection photo shows its own pixels in a mirror, so use one at least 4096 wide.
 - **The wrong color tag.** A page's colors are sRGB. Tag the video that way (`color_trc=iec61966-2-1`), or Apple players show the darks lighter.
@@ -202,7 +205,7 @@ Rendering without an error proves nothing about the picture. Every time:
 
 1. Make a contact sheet and open it. For 12 frames of a video that lasts LEN seconds: `ffmpeg -y -i out.mp4 -vf "fps=12/LEN:round=up,scale=480:-2,tile=4x3:padding=6" -frames:v 1 sheet.png`
 2. Open two or three full-size frames. Check text for clipping, overlap, spelling and low contrast. Then look at a dark scene brightened three times: `ffmpeg -ss TIME -i out.mp4 -frames:v 1 -vf "crop=1600:900,format=gbrp,lutrgb=r='min(val*3,255)':g='min(val*3,255)':b='min(val*3,255)'" dark.png`. Rings, blocks, halos around letters or doubled edges mean it isn't ready.
-3. Run `node check.mjs out.mp4 BPM` and open `strips.png`, which shows the frames on both sides of each cut. A handover should read as one move. Fix any blank frame, dead stretch or unsafe flashing it reports.
+3. Run `node check.mjs out.mp4 BPM` and open `strips.png`, which shows the frames on both sides of each cut. A handover should read as one move. Fix any blank frame, dead stretch or unsafe flashing it reports. It looks at small squares one by one, so something travelling over a light background can set off the flashing warning: measure how much of the picture changes together, and treat a quarter of it or more as real.
 4. Check the first and last frame, that nothing pops or leaves by accident, that feet don't slide and that loops join.
 5. Name the three weakest moments by time, why each is weak, and what you will change. Fix them and watch again. A promo gets this twice.
 6. Confirm size, frame rate, length and sound with `ffprobe`. You can't hear the mix, so say so.
